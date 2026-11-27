@@ -269,12 +269,11 @@ export const portfolioData = {
         "Exploratory visual charts demonstrating correlation between study hours and GPA"
       ],
       technologies: ["Python", "Pandas", "Matplotlib", "Microsoft Excel", "Tableau"],
-      githubUrl: "https://github.com/mohantyommprakash069-jpg", // Placeholder clearly indicated
-      repoNote: "Repository link will be updated as codebase is uploaded",
-      demoUrl: "#demo-analytics",
-      hasInteractiveDemo: true,
-      demoType: "student-analytics",
-      status: "Analytics Complete"
+      githubUrl: "https://github.com/mohantyommprakash069-jpg/student-perfomance-analysis",
+      demoUrl: "https://stupendous-macaron-eaef30.netlify.app",
+      hasInteractiveDemo: false,
+      demoType: null,
+      status: "Live on Netlify"
     }
   ],
 
