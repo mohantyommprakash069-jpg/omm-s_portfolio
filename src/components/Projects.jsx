@@ -138,13 +138,25 @@ export default function Projects({ onOpenInteractiveDemo }) {
                     <span>GitHub</span>
                   </a>
 
-                  <button
-                    onClick={() => onOpenInteractiveDemo(project)}
-                    className="py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <Play className="w-3 h-3 text-sky-400 fill-current" />
-                    <span>Live Demo</span>
-                  </button>
+                  {project.hasInteractiveDemo ? (
+                    <button
+                      onClick={() => onOpenInteractiveDemo(project)}
+                      className="py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <Play className="w-3 h-3 text-sky-400 fill-current" />
+                      <span>Live Demo</span>
+                    </button>
+                  ) : project.demoUrl && project.demoUrl.startsWith('http') ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <ExternalLink className="w-3 h-3 text-sky-400" />
+                      <span>Live Demo</span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
 

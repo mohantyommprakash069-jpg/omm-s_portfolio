@@ -98,7 +98,7 @@ export default function ProjectsPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {project.hasInteractiveDemo && (
+                    {project.hasInteractiveDemo ? (
                       <button
                         onClick={() => setActiveDemoProject(project)}
                         className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors"
@@ -106,7 +106,17 @@ export default function ProjectsPage() {
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Live Demo</span>
                       </button>
-                    )}
+                    ) : project.demoUrl && project.demoUrl.startsWith('http') ? (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Live Demo</span>
+                      </a>
+                    ) : null}
 
                     <a
                       href={project.githubUrl}

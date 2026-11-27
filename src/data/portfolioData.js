@@ -231,6 +231,29 @@ export const portfolioData = {
       status: "Active Repository"
     },
     {
+      id: "krishimitra-agri-system",
+      title: "KrishiMitra – Smart Agriculture System",
+      category: "Agri-Tech & Web",
+      badge: "Live Project",
+      summary: "An intelligent agriculture platform designed to support farmers with smart farming guidance, soil analysis, crop recommendations, plant disease detection, pest management, weather information, and agricultural resources.",
+      problem: "Smallholder farmers lack access to real-time, localized guidance on crop selection, soil health, disease diagnosis, and pest control, leading to reduced yields and economic losses.",
+      solution: "Built a comprehensive web-based agricultural platform combining crop advisory, soil analysis tools, plant disease detection interface, pest management guidance, and hyperlocal weather data for Indian farmers.",
+      features: [
+        "Smart farming guidance and crop recommendations",
+        "Soil analysis and fertilizer advisory",
+        "Plant disease detection interface",
+        "Pest management information and control tips",
+        "Weather information for agricultural planning",
+        "Agricultural resources and farming tutorials"
+      ],
+      technologies: ["HTML", "CSS", "JavaScript", "AI / Machine Learning"],
+      githubUrl: "https://github.com/mohantyommprakash069-jpg/agri-tech/tree/main",
+      demoUrl: "https://mohantyommprakash069-jpg.github.io/agri-tech/",
+      hasInteractiveDemo: false,
+      demoType: null,
+      status: "Live on GitHub Pages"
+    },
+    {
       id: "student-performance-analysis",
       title: "Student Performance Analysis",
       category: "Data Analytics",
