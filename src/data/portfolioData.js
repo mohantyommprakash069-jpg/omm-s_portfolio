@@ -374,5 +374,81 @@ export const portfolioData = {
     resumeTitle: "Omm_Prakash_Mohanty_Resume.pdf",
     cvTitle: "Omm_Prakash_Mohanty_Detailed_CV.pdf",
     summary: "Complete resume highlighting B.Tech CSE (AI & ML) at GIET University, technical proficiencies, NPTEL IIT Kharagpur Elite certification, and featured AI/Agri-Tech projects."
-  }
+  },
+
+  technicalStackCategories: [
+    {
+      category: "Programming Languages",
+      shortLabel: "Language",
+      items: [
+        { name: "Python", iconKey: "python", label: "Language" },
+        { name: "Java", iconKey: "java", label: "Language" },
+        { name: "C", iconKey: "c", label: "Language" },
+        { name: "JavaScript", iconKey: "javascript", label: "Language" },
+        { name: "SQL", iconKey: "sql", label: "Query Lang" },
+        { name: "HTML", iconKey: "html", label: "Markup" },
+        { name: "CSS", iconKey: "css", label: "Styling" }
+      ]
+    },
+    {
+      category: "Frontend Development",
+      shortLabel: "Frontend",
+      items: [
+        { name: "HTML5", iconKey: "html", label: "Frontend" },
+        { name: "CSS3", iconKey: "css", label: "Frontend" },
+        { name: "JavaScript (ES6+)", iconKey: "javascript", label: "Frontend" },
+        { name: "React", iconKey: "react", label: "UI Library" },
+        { name: "Tailwind CSS", iconKey: "tailwind", label: "CSS Framework" },
+        { name: "Chart.js", iconKey: "chartjs", label: "Data Viz" }
+      ]
+    },
+    {
+      category: "Backend Development",
+      shortLabel: "Backend",
+      items: [
+        { name: "Python Backend", iconKey: "python", label: "Backend" }
+      ]
+    },
+    {
+      category: "AI & Machine Learning",
+      shortLabel: "AI / ML",
+      items: [
+        { name: "Machine Learning", iconKey: "ml", label: "AI & ML" },
+        { name: "Deep Learning", iconKey: "dl", label: "AI & ML" },
+        { name: "ANN", iconKey: "neural", label: "Neural Net" },
+        { name: "CNN", iconKey: "vision", label: "Vision Net" },
+        { name: "RNN", iconKey: "sequence", label: "Sequence Net" },
+        { name: "LSTM", iconKey: "sequence", label: "Recurrent Net" },
+        { name: "GRU", iconKey: "sequence", label: "Recurrent Net" },
+        { name: "Scikit-learn", iconKey: "sklearn", label: "ML Library" },
+        { name: "TensorFlow.js", iconKey: "tensorflow", label: "Web ML" },
+        { name: "NumPy", iconKey: "numpy", label: "Scientific" },
+        { name: "Pandas", iconKey: "pandas", label: "Dataframes" },
+        { name: "Matplotlib", iconKey: "matplotlib", label: "Plotting" },
+        { name: "Data Preprocessing", iconKey: "pipeline", label: "ML Pipeline" },
+        { name: "Model Evaluation", iconKey: "metrics", label: "ML Metrics" }
+      ]
+    },
+    {
+      category: "Databases",
+      shortLabel: "Database",
+      items: [
+        { name: "MySQL", iconKey: "mysql", label: "Database" },
+        { name: "SQL", iconKey: "sql", label: "Relational DB" }
+      ]
+    },
+    {
+      category: "Development Tools",
+      shortLabel: "Dev Tool",
+      items: [
+        { name: "Git", iconKey: "git", label: "Version Ctrl" },
+        { name: "GitHub", iconKey: "github", label: "Code Hosting" },
+        { name: "VS Code", iconKey: "vscode", label: "IDE" },
+        { name: "Jupyter Notebook", iconKey: "jupyter", label: "Notebooks" },
+        { name: "Google Colab", iconKey: "colab", label: "Cloud GPU" },
+        { name: "Microsoft Excel", iconKey: "excel", label: "Analytics" },
+        { name: "Tableau", iconKey: "tableau", label: "BI Tool" }
+      ]
+    }
+  ]
 };

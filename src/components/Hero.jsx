@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, Download, MapPin, Code2, 
-  Terminal, Sparkles, BookOpen, GraduationCap
-} from 'lucide-react';
+import { ArrowRight, FileText, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
@@ -23,10 +20,10 @@ export default function Hero() {
 
   useEffect(() => {
     const currentPhrase = typewriterPhrases[phraseIndex];
-    let typingSpeed = isDeleting ? 30 : 65;
+    let typingSpeed = isDeleting ? 28 : 60;
 
     if (!isDeleting && displayedText === currentPhrase) {
-      typingSpeed = 2000;
+      typingSpeed = 1900;
       const timeout = setTimeout(() => setIsDeleting(true), typingSpeed);
       return () => clearTimeout(timeout);
     } else if (isDeleting && displayedText === '') {
@@ -47,77 +44,75 @@ export default function Hero() {
   }, [displayedText, isDeleting, phraseIndex]);
 
   return (
-    <section className="relative pt-6 pb-14 md:pt-12 md:pb-20">
+    <section className="relative pt-5 pb-8 md:pt-8 md:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
           
-          {/* Left Column: Intro */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          {/* Left Column: Intro (Compact for 1-screen laptop fit) */}
+          <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
             
             {/* Status pills */}
             <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-950/70 text-emerald-300 border border-emerald-800/80">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Open for Internships & Projects</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-secondary)] border border-[#FFD600]/60">
+                <span className="w-2 h-2 rounded-full bg-[#FFD600] animate-pulse"></span>
+                <span>{personal.availability}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#111726] text-slate-300 border border-slate-800">
-                <MapPin className="w-3.5 h-3.5 text-sky-400" />
-                <span>Odisha, India</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-muted">
+                <MapPin className="w-3 h-3 text-[#FFD600]" />
+                <span>{personal.location}</span>
               </span>
             </div>
 
-            {/* Main Greeting & Name */}
+            {/* Name & Title */}
             <div>
-              <p className="text-xs uppercase font-mono text-sky-400 font-semibold tracking-wider mb-2">
-                Student Portfolio • AI & Software Engineering
+              <p className="text-[11px] uppercase font-mono text-yellow-accent font-bold tracking-wider mb-1">
+                {personal.title}
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300">Omm Prakash Mohanty</span>
+              <h1 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight">
+                Hi, I'm <span className="text-yellow-accent">{personal.name}</span>
               </h1>
               
               {/* Typewriter subtitle */}
-              <div className="mt-3 flex items-center justify-center lg:justify-start text-base sm:text-lg font-mono text-slate-300 min-h-[30px]">
-                <span className="text-sky-400 mr-2 font-bold">&gt;</span>
+              <div className="mt-2 flex items-center justify-center lg:justify-start text-sm sm:text-base font-mono text-muted min-h-[26px]">
+                <span className="text-yellow-accent mr-2 font-bold">&gt;</span>
                 <span>{displayedText}</span>
-                <span className="inline-block w-2 h-4 bg-sky-400 ml-1 animate-pulse"></span>
+                <span className="inline-block w-2 h-4 bg-[#FFD600] ml-1 animate-pulse"></span>
               </div>
             </div>
 
             {/* Tagline & Student Bio */}
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Computer Science & Engineering student specializing in <strong>Artificial Intelligence & Machine Learning</strong> at <strong>GIET University</strong> (2025–2029).
+            <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+              {personal.bioShort}
             </p>
-
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              "Building intelligent solutions through Artificial Intelligence, Machine Learning, and Software Development to solve real-world problems."
+            <p className="text-xs italic text-muted max-w-xl mx-auto lg:mx-0 border-l-2 border-[#FFD600] pl-3">
+              "{personal.tagline}"
             </p>
 
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               <Link
                 to="/projects"
-                className="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-sky-500/10 transition-colors"
+                className="px-4 py-2 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm"
               >
                 <span>View Projects</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
               <Link
                 to="/resume"
-                className="px-5 py-2.5 rounded-xl bg-[#111726] hover:bg-slate-800 text-slate-200 font-semibold text-xs sm:text-sm flex items-center gap-2 border border-slate-700/80 transition-colors"
+                className="px-4 py-2 rounded-full bg-[var(--bg-card)] hover:bg-[var(--bg-secondary)] border-2 border-[#FFD600] font-semibold text-xs flex items-center gap-1.5 transition-all"
               >
-                <Download className="w-4 h-4 text-sky-400" />
+                <FileText className="w-3.5 h-3.5 text-yellow-accent" />
                 <span>Resume / CV</span>
               </Link>
 
-              {/* GitHub & LinkedIn */}
               <div className="flex items-center gap-2">
                 <a
                   href={personal.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-[#111726] hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors"
+                  className="p-2 rounded-full bg-[var(--bg-card)] border-2 border-[#FFD600] hover:shadow-[0_0_12px_rgba(255,214,0,0.28)] transition-all"
                   aria-label="GitHub"
                   title="GitHub"
                 >
@@ -127,7 +122,7 @@ export default function Hero() {
                   href={personal.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-[#111726] hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors"
+                  className="p-2 rounded-full bg-[var(--bg-card)] border-2 border-[#FFD600] hover:shadow-[0_0_12px_rgba(255,214,0,0.28)] transition-all"
                   aria-label="LinkedIn"
                   title="LinkedIn"
                 >
@@ -136,17 +131,17 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Stats */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+            {/* Compact Stats Row */}
+            <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
               {personal.stats.map((st, i) => (
-                <div key={i} className="p-3 rounded-xl bg-[#111726] border border-slate-800/80">
-                  <span className="block text-lg font-bold text-white font-mono">
+                <div key={i} className="by-frame by-frame-hover !rounded-[20px] p-3">
+                  <span className="block text-base font-extrabold text-yellow-accent font-mono">
                     {st.value}
                   </span>
-                  <span className="text-[11px] font-medium text-slate-300 block">
+                  <span className="text-[11px] font-semibold block">
                     {st.label}
                   </span>
-                  <span className="text-[10px] text-slate-500 block truncate">
+                  <span className="text-[10px] text-muted block truncate">
                     {st.hint}
                   </span>
                 </div>
@@ -155,82 +150,65 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Clean Student Developer Card */}
+          {/* Right Column: Black & Yellow Student Profile Frame with Real Photo */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-sm rounded-2xl bg-[#111726] border border-slate-800/90 p-6 space-y-5 shadow-xl">
+            <div className="by-frame by-frame-hover w-full max-w-sm p-5 space-y-4">
               
-              {/* Avatar & Header */}
+              {/* Photo & Identity */}
               <div className="flex items-center gap-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white text-lg font-bold font-mono shadow-md">
-                  OPM
+                <div className="w-20 h-20 rounded-[20px] border-2 border-[#FFD600] overflow-hidden shrink-0 bg-[#151515]">
+                  <img
+                    src="/profile.jpg"
+                    alt="Omm Prakash Mohanty"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-white">
-                    Omm Prakash Mohanty
+                  <h2 className="text-base font-bold leading-tight">
+                    {personal.name}
                   </h2>
-                  <p className="text-xs text-sky-400 font-medium">
+                  <p className="text-xs text-yellow-accent font-semibold mt-0.5">
                     B.Tech CSE (AI & ML)
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-muted">
                     GIET University, Gunupur
                   </p>
                 </div>
               </div>
 
               {/* Snapshot Details */}
-              <div className="space-y-2 text-xs bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800/80">
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-500">Degree</span>
-                  <span className="font-semibold text-slate-200">B.Tech 2025–2029</span>
+              <div className="by-secondary-box p-3 space-y-1.5 text-xs">
+                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
+                  <span className="text-muted">Degree</span>
+                  <span className="font-semibold">B.Tech 2025–2029</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-500">Current CGPA</span>
-                  <span className="font-mono font-bold text-emerald-400">8.20</span>
+                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
+                  <span className="text-muted">Current CGPA</span>
+                  <span className="font-mono font-bold text-yellow-accent">8.20</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-500">Primary Language</span>
-                  <span className="font-semibold text-slate-200">Python</span>
+                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
+                  <span className="text-muted">Primary Language</span>
+                  <span className="font-semibold">Python</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-slate-500">Focus Areas</span>
-                  <span className="text-slate-300">ML, Deep Learning, Web</span>
+                  <span className="text-muted">Focus Areas</span>
+                  <span className="font-medium">AI, ML, Python, Analytics</span>
                 </div>
               </div>
 
-              {/* Code Snippet */}
-              <div className="rounded-xl bg-[#080c14] p-3 text-[11px] font-mono text-slate-300 border border-slate-800/70 space-y-1">
-                <div className="text-slate-500 text-[10px] pb-1 border-b border-slate-800 flex justify-between">
-                  <span>student_info.py</span>
-                  <span className="text-emerald-400">active</span>
-                </div>
-                <div className="text-slate-400 pt-1">
-                  student = &#123;
-                </div>
-                <div className="pl-3 text-slate-300">
-                  "name": <span className="text-sky-300">"Omm Prakash"</span>,
-                </div>
-                <div className="pl-3 text-slate-300">
-                  "college": <span className="text-sky-300">"GIET University"</span>,
-                </div>
-                <div className="pl-3 text-slate-300">
-                  "goal": <span className="text-emerald-300">"AI/ML Engineer"</span>
-                </div>
-                <div className="text-slate-400">&#125;</div>
-              </div>
-
-              {/* Quick links */}
+              {/* Quick Navigation inside Card */}
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <Link
-                  to="/about"
-                  className="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-center text-slate-200 font-medium transition-colors"
+                  to="/technical-stack"
+                  className="py-2 rounded-full bg-[var(--bg-secondary)] hover:border-[#FFD600] border border-[var(--border-subtle)] text-center font-semibold transition-colors"
                 >
-                  About Me
+                  Technical Stack
                 </Link>
                 <Link
-                  to="/education"
-                  className="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-center text-slate-200 font-medium transition-colors"
+                  to="/coding-profile"
+                  className="py-2 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-center font-bold transition-colors"
                 >
-                  Education
+                  Coding Profile
                 </Link>
               </div>
 

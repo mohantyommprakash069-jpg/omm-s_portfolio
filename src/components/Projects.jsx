@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  ExternalLink, Sparkles, Layers, Cpu, 
-  CheckCircle2, ArrowRight, Zap, Play 
+import {
+  Zap, Sprout, BarChart3, Eye, ExternalLink
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { GithubIcon } from './BrandIcons';
+
+const projectIcons = {
+  'smart-energy-predictor': Zap,
+  'krishimitra-agri-system': Sprout,
+  'student-performance-analysis': BarChart3,
+};
 
 export default function Projects({ onOpenInteractiveDemo }) {
   const { projects } = portfolioData;
@@ -14,154 +19,134 @@ export default function Projects({ onOpenInteractiveDemo }) {
 
   const filteredProjects = activeCategory === 'All'
     ? projects
-    : projects.filter(p => p.category === activeCategory);
+    : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section className="py-8 md:py-12">
+    <section className="py-6 md:py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs font-mono uppercase text-sky-400 font-semibold tracking-wider block mb-1">
-            Real-World Work
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            Featured Projects
-          </h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-400">
-            Systems developed using Python, Scikit-learn, Web technologies, and data analytics tools.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div>
+            <span className="text-[11px] font-mono uppercase text-yellow-accent font-bold tracking-wider block mb-0.5">
+              Real-World Work
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold">
+              Featured Projects
+            </h2>
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                  activeCategory === cat
+                    ? 'bg-[#FFD600] text-[#080808]'
+                    : 'bg-[var(--bg-secondary)] text-muted hover:text-[var(--text-main)] border border-[var(--border-subtle)]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-1.5 mb-8">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                activeCategory === cat
-                  ? 'bg-sky-500 text-slate-950 font-bold'
-                  : 'bg-[#111726] text-slate-300 hover:bg-slate-800 border border-slate-800'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="rounded-2xl bg-[#111726] border border-slate-800 overflow-hidden shadow-sm flex flex-col justify-between hover:border-slate-700 transition-colors"
-            >
-              <div>
-                {/* Project Header */}
-                <div className="p-5 bg-[#0e1424] border-b border-slate-800 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
-                      {project.badge}
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-400">
-                      {project.category}
-                    </span>
+        {/* Compact ~4x4 cm Equal-Proportion Project Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredProjects.map((project) => {
+            const IconComp = projectIcons[project.id] || BarChart3;
+            return (
+              <div
+                key={project.id}
+                onClick={() => onOpenInteractiveDemo(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenInteractiveDemo(project);
+                  }
+                }}
+                className="by-card-compact p-4 min-h-[176px] flex flex-col justify-between gap-2.5 cursor-pointer group"
+              >
+                {/* Top Icon + Category */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/50 flex items-center justify-center text-[#FFD600] shrink-0">
+                    <IconComp className="w-4 h-4" />
                   </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-secondary)] text-yellow-accent border border-[var(--border-subtle)]">
+                    {project.category}
+                  </span>
+                </div>
 
-                  <h3 className="text-base font-bold text-white leading-snug">
+                {/* Title & Concise Tech */}
+                <div className="space-y-1.5">
+                  <h3 className="text-sm font-bold leading-snug group-hover:text-yellow-accent transition-colors line-clamp-2">
                     {project.title}
                   </h3>
-                </div>
 
-                {/* Project Body */}
-                <div className="p-5 space-y-3.5">
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {project.summary}
-                  </p>
-
-                  {/* Problem & Solution Snip */}
-                  <div className="bg-[#0b0f19] p-3 rounded-xl border border-slate-800/80 text-xs space-y-1">
-                    <span className="font-semibold text-slate-200 block text-[11px]">Problem Statement:</span>
-                    <p className="text-slate-400 text-[11px] leading-relaxed line-clamp-2">
-                      {project.problem}
-                    </p>
-                  </div>
-
-                  {/* Key Features List */}
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 font-mono">
-                      Highlights:
-                    </h4>
-                    <ul className="space-y-1 text-xs text-slate-300">
-                      {project.features.slice(0, 3).map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className="line-clamp-1">{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Tech Stack */}
-                  <div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#0b0f19] text-slate-300 border border-slate-800"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex flex-wrap gap-1">
+                    {project.technologies.slice(0, 3).map((tech, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--bg-secondary)] text-muted border border-[var(--border-subtle)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 3 && (
+                      <span className="px-1.5 py-0.5 text-[10px] font-mono text-yellow-accent">
+                        +{project.technologies.length - 3}
+                      </span>
+                    )}
                   </div>
                 </div>
-              </div>
 
-              {/* Action Buttons */}
-              <div className="p-5 pt-0 space-y-2">
-                {project.repoNote && (
-                  <p className="text-[10px] text-amber-400/90 font-mono">
-                    ℹ {project.repoNote}
-                  </p>
-                )}
-
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-slate-700"
+                {/* Compact Footer Actions */}
+                <div
+                  className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    onClick={() => onOpenInteractiveDemo(project)}
+                    className="px-2.5 py-1 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-[10px] font-bold flex items-center gap-1 transition-colors"
                   >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                    <Eye className="w-3 h-3" />
+                    <span>View Details</span>
+                  </button>
 
-                  {project.hasInteractiveDemo ? (
-                    <button
-                      onClick={() => onOpenInteractiveDemo(project)}
-                      className="py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Play className="w-3 h-3 text-sky-400 fill-current" />
-                      <span>Live Demo</span>
-                    </button>
-                  ) : project.demoUrl && project.demoUrl.startsWith('http') ? (
+                  <div className="flex items-center gap-1.5">
                     <a
-                      href={project.demoUrl}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                      className="p-1.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#FFD600] transition-colors"
+                      title="GitHub Repository"
+                      aria-label={`${project.title} GitHub`}
                     >
-                      <ExternalLink className="w-3 h-3 text-sky-400" />
-                      <span>Live Demo</span>
+                      <GithubIcon className="w-3.5 h-3.5" />
                     </a>
-                  ) : null}
+
+                    {project.demoUrl && project.demoUrl.startsWith('http') && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 rounded-full bg-[var(--bg-secondary)] border border-[#FFD600]/50 hover:border-[#FFD600] text-yellow-accent transition-colors"
+                        title="Live Demo"
+                        aria-label={`${project.title} Live Demo`}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

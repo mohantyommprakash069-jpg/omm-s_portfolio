@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  Briefcase, ExternalLink, Play, CheckCircle2, 
-  Search, ArrowRight
+import {
+  Search, Zap, Sprout, BarChart3, Eye, ExternalLink
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import ProjectDemoModal from '../components/ProjectDemoModal';
 import { GithubIcon } from '../components/BrandIcons';
+
+const projectIcons = {
+  'smart-energy-predictor': Zap,
+  'krishimitra-agri-system': Sprout,
+  'student-performance-analysis': BarChart3,
+};
 
 export default function ProjectsPage() {
   const { projects } = portfolioData;
@@ -18,41 +22,43 @@ export default function ProjectsPage() {
 
   const filteredProjects = projects.filter((project) => {
     const matchesCategory = selectedCategory === 'All' || project.category === selectedCategory;
-    const matchesSearch = 
+    const matchesSearch =
       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      project.technologies.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="py-8 md:py-14 animate-in fade-in duration-200">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+    <div className="py-6 md:py-10 page-enter">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         
         {/* Page Header */}
-        <div className="max-w-2xl">
-          <span className="text-xs font-mono uppercase text-sky-400 font-semibold tracking-wider block mb-1">
-            Projects Portfolio
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Featured Projects & Intelligent Systems
-          </h1>
-          <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-            Practical applications built to solve problems using Machine Learning, Data Analytics, and Web Engineering.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div>
+            <span className="text-[11px] font-mono uppercase text-yellow-accent font-bold tracking-wider block mb-1">
+              Projects Portfolio
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Featured Projects & Intelligent Systems
+            </h1>
+            <p className="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
+              Click any project card to inspect full architecture, problem statement, engineered solution, features, and live demos.
+            </p>
+          </div>
         </div>
 
         {/* Filter Bar */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#111726] border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto scrollbar-none">
+        <div className="by-frame p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-sky-500 text-slate-950 font-bold'
-                    : 'bg-[#0b0f19] text-slate-300 hover:bg-slate-800 border border-slate-800'
+                    ? 'bg-[#FFD600] text-[#080808]'
+                    : 'bg-[var(--bg-secondary)] text-muted hover:text-[var(--text-main)] border border-[var(--border-subtle)]'
                 }`}
               >
                 {cat}
@@ -61,141 +67,117 @@ export default function ProjectsPage() {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
             <input
               type="text"
               placeholder="Search projects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[#0b0f19] border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-full bg-[var(--bg-secondary)] border border-[#FFD600]/40 focus:outline-none focus:border-[#FFD600]"
             />
           </div>
         </div>
 
-        {/* Projects Cards List */}
-        <div className="space-y-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="rounded-2xl bg-[#111726] border border-slate-800 overflow-hidden shadow-sm hover:border-slate-700 transition-colors"
-            >
-              <div className="p-6 sm:p-8 space-y-6">
-                
-                {/* Header row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
-                        {project.badge}
-                      </span>
-                      <span className="text-xs text-slate-400 font-mono">
-                        {project.category}
-                      </span>
-                    </div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">
-                      {project.title}
-                    </h2>
+        {/* Compact ~4x4 cm Equal-Dimension Project Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredProjects.map((project) => {
+            const IconComp = projectIcons[project.id] || BarChart3;
+            return (
+              <div
+                key={project.id}
+                onClick={() => setActiveDemoProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveDemoProject(project);
+                  }
+                }}
+                className="by-card-compact p-4 min-h-[185px] flex flex-col justify-between gap-3 cursor-pointer group"
+              >
+                {/* Top Icon + Status */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/50 flex items-center justify-center text-[#FFD600] shrink-0">
+                    <IconComp className="w-5 h-5" />
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    {project.hasInteractiveDemo ? (
-                      <button
-                        onClick={() => setActiveDemoProject(project)}
-                        className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                      >
-                        <Play className="w-3.5 h-3.5 fill-current" />
-                        <span>Live Demo</span>
-                      </button>
-                    ) : project.demoUrl && project.demoUrl.startsWith('http') ? (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Live Demo</span>
-                      </a>
-                    ) : null}
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>Code</span>
-                    </a>
-                  </div>
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--bg-secondary)] text-yellow-accent border border-[var(--border-subtle)]">
+                    {project.category}
+                  </span>
                 </div>
 
-                {/* Description & Problem/Solution */}
-                <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  <p>{project.summary}</p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3.5 rounded-xl bg-[#0b0f19] border border-slate-800/80 space-y-1">
-                      <span className="font-bold text-slate-200 block text-[11px] font-mono">
-                        Problem Statement:
-                      </span>
-                      <p className="text-slate-400 leading-relaxed">
-                        {project.problem}
-                      </p>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#0b0f19] border border-slate-800/80 space-y-1">
-                      <span className="font-bold text-sky-400 block text-[11px] font-mono">
-                        Engineered Solution:
-                      </span>
-                      <p className="text-slate-400 leading-relaxed">
-                        {project.solution}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Features & Tech */}
-                <div className="space-y-3 pt-3 border-t border-slate-800">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
-                    Features & Technologies
-                  </h4>
-
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
-                    {project.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.technologies.map((tech, tIdx) => (
+                {/* Title + Short Tech Tags */}
+                <div className="space-y-1.5">
+                  <h2 className="text-sm font-bold leading-snug group-hover:text-yellow-accent transition-colors">
+                    {project.title}
+                  </h2>
+                  <p className="text-[11px] text-muted line-clamp-2 leading-relaxed">
+                    {project.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {project.technologies.slice(0, 3).map((tech, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2.5 py-1 rounded text-xs font-mono bg-[#0b0f19] border border-slate-800 text-slate-300"
+                        className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-muted"
                       >
                         {tech}
                       </span>
                     ))}
+                    {project.technologies.length > 3 && (
+                      <span className="px-1.5 py-0.5 text-[10px] font-mono text-yellow-accent font-semibold">
+                        +{project.technologies.length - 3}
+                      </span>
+                    )}
                   </div>
-
-                  {project.repoNote && (
-                    <p className="text-[11px] text-amber-400/90 font-mono pt-1">
-                      ℹ {project.repoNote}
-                    </p>
-                  )}
                 </div>
 
+                {/* Card Actions */}
+                <div
+                  className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    onClick={() => setActiveDemoProject(project)}
+                    className="px-3 py-1.5 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-[11px] font-bold flex items-center gap-1 transition-colors"
+                  >
+                    <Eye className="w-3 h-3" />
+                    <span>View Details</span>
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[#FFD600] text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                      title="GitHub Repository"
+                    >
+                      <GithubIcon className="w-3 h-3" />
+                      <span>Code</span>
+                    </a>
+
+                    {project.demoUrl && project.demoUrl.startsWith('http') && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[#FFD600]/60 hover:border-[#FFD600] text-yellow-accent text-[11px] font-bold flex items-center gap-1 transition-colors"
+                        title="Live Demo"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        <span>Live</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
 
-      {/* Embedded Live Demo Modal */}
+      {/* Full Project Details & Simulator Modal */}
       {activeDemoProject && (
         <ProjectDemoModal
           project={activeDemoProject}

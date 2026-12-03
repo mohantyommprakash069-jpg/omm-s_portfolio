@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Mail, MapPin, Send, CheckCircle2, Clock, 
-  Phone, Check, ArrowRight
-} from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Clock } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { LinkedinIcon, GithubIcon } from '../components/BrandIcons';
 
@@ -40,13 +37,13 @@ export default function ContactPage() {
   ];
 
   const handleApplyPreset = (preset) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       subject: preset.subject,
       message: preset.message
     }));
     if (errors.subject || errors.message) {
-      setErrors(prev => ({ ...prev, subject: null, message: null }));
+      setErrors((prev) => ({ ...prev, subject: null, message: null }));
     }
   };
 
@@ -67,9 +64,9 @@ export default function ContactPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: null }));
+      setErrors((prev) => ({ ...prev, [name]: null }));
     }
   };
 
@@ -93,48 +90,45 @@ export default function ContactPage() {
         subject: '',
         message: ''
       });
-    }, 1000);
+    }, 800);
   };
 
   return (
-    <div className="py-8 md:py-14 animate-in fade-in duration-200">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+    <div className="py-6 md:py-10 page-enter">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         
         {/* Header */}
         <div className="max-w-2xl">
-          <span className="text-xs font-mono uppercase text-sky-400 font-semibold tracking-wider block mb-1">
+          <span className="text-[11px] font-mono uppercase text-yellow-accent font-bold tracking-wider block mb-1">
             Get In Touch
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
             Connect & Collaborate
           </h1>
-          <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-            Have an internship role, project idea, or question? Send a note directly below.
+          <p className="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">
+            Have an internship role, project idea, or question? Send a note directly below or reach out via email.
           </p>
         </div>
 
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           
           {/* Left Column: Direct Info */}
-          <div className="md:col-span-5 space-y-4">
-            
-            <div className="rounded-2xl bg-[#111726] border border-slate-800 p-6 space-y-5">
-              <h2 className="text-base font-bold text-white">
-                Contact Details
-              </h2>
+          <div className="md:col-span-5">
+            <div className="by-frame p-5 sm:p-6 space-y-5">
+              <h2 className="text-base font-bold">Contact Details</h2>
 
               <div className="space-y-3.5 text-xs">
                 {/* Email */}
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0 border border-sky-500/20">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/50 text-[#FFD600] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
-                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Email</span>
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase text-muted block">Email</span>
                     <a
                       href={`mailto:${personal.email}`}
-                      className="text-xs font-semibold text-white hover:text-sky-400 transition-colors"
+                      className="text-xs font-semibold hover:text-yellow-accent transition-colors break-all"
                     >
                       {personal.email}
                     </a>
@@ -143,35 +137,33 @@ export default function ContactPage() {
 
                 {/* Location */}
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center shrink-0 border border-slate-700">
-                    <MapPin className="w-4 h-4 text-sky-400" />
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/50 text-[#FFD600] flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Location</span>
-                    <span className="text-xs font-semibold text-white">
-                      {personal.location}
-                    </span>
-                    <span className="text-[11px] text-slate-400 block">GIET University, Gunupur</span>
+                    <span className="text-[10px] font-mono uppercase text-muted block">Location</span>
+                    <span className="text-xs font-semibold block">{personal.location}</span>
+                    <span className="text-[11px] text-muted block">GIET University, Gunupur</span>
                   </div>
                 </div>
 
                 {/* Status */}
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-950/70 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-800">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/50 text-[#FFD600] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Status</span>
-                    <span className="text-xs font-semibold text-emerald-400">
-                      Open to Internships
+                    <span className="text-[10px] font-mono uppercase text-muted block">Availability</span>
+                    <span className="text-xs font-bold text-yellow-accent">
+                      {personal.availability}
                     </span>
                   </div>
                 </div>
               </div>
 
               {/* Social Channels */}
-              <div className="pt-3 border-t border-slate-800 space-y-2">
-                <span className="text-[11px] font-mono text-slate-500 uppercase block">
+              <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                <span className="text-[10px] font-mono text-muted uppercase block">
                   Connect on Socials:
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -179,9 +171,9 @@ export default function ContactPage() {
                     href={personal.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-[#0b0f19] hover:bg-slate-800 border border-slate-800 flex items-center gap-2 transition-colors text-xs text-slate-200"
+                    className="p-2.5 rounded-full bg-[var(--bg-secondary)] hover:border-[#FFD600] border border-[var(--border-subtle)] flex items-center justify-center gap-2 transition-colors text-xs font-semibold"
                   >
-                    <LinkedinIcon className="w-4 h-4 text-blue-400" />
+                    <LinkedinIcon className="w-4 h-4 text-[#FFD600]" />
                     <span>LinkedIn</span>
                   </a>
 
@@ -189,28 +181,24 @@ export default function ContactPage() {
                     href={personal.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-[#0b0f19] hover:bg-slate-800 border border-slate-800 flex items-center gap-2 transition-colors text-xs text-slate-200"
+                    className="p-2.5 rounded-full bg-[var(--bg-secondary)] hover:border-[#FFD600] border border-[var(--border-subtle)] flex items-center justify-center gap-2 transition-colors text-xs font-semibold"
                   >
-                    <GithubIcon className="w-4 h-4 text-slate-300" />
+                    <GithubIcon className="w-4 h-4 text-[#FFD600]" />
                     <span>GitHub</span>
                   </a>
                 </div>
               </div>
-
             </div>
-
           </div>
 
           {/* Right Column: Contact Form */}
           <div className="md:col-span-7">
-            
-            <div className="rounded-2xl bg-[#111726] border border-slate-800 p-6 sm:p-7 space-y-5">
-              
+            <div className="by-frame p-5 sm:p-6 space-y-4">
               <div>
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="text-base sm:text-lg font-bold">
                   Send a Direct Message
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   Pick a template or write your message below.
                 </p>
               </div>
@@ -222,7 +210,7 @@ export default function ContactPage() {
                     key={pIdx}
                     type="button"
                     onClick={() => handleApplyPreset(preset)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] bg-[#0b0f19] hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors"
+                    className="px-2.5 py-1 rounded-full text-[11px] bg-[var(--bg-secondary)] hover:border-[#FFD600] border border-[var(--border-subtle)] transition-colors"
                   >
                     + {preset.label}
                   </button>
@@ -231,24 +219,23 @@ export default function ContactPage() {
 
               {/* Success Banner */}
               {submitSuccess && (
-                <div className="p-4 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-200 text-xs space-y-1.5 animate-in fade-in">
-                  <div className="flex items-center gap-2 font-bold text-sm text-emerald-400">
+                <div className="by-secondary-box p-4 border-[#FFD600] text-xs space-y-1 page-enter">
+                  <div className="flex items-center gap-2 font-bold text-sm text-yellow-accent">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Message Sent!</span>
                   </div>
-                  <p className="text-emerald-300">
+                  <p className="text-muted">
                     Thank you for reaching out! I will check your message and reply to your email promptly.
                   </p>
                 </div>
               )}
 
-              {/* Form Element */}
-              <form onSubmit={handleSubmit} className="space-y-3.5">
-                
+              {/* Form */}
+              <form onSubmit={handleSubmit} className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-slate-300">
-                      Your Name <span className="text-rose-400">*</span>
+                    <label className="text-xs font-semibold">
+                      Your Name <span className="text-yellow-accent">*</span>
                     </label>
                     <input
                       type="text"
@@ -256,9 +243,9 @@ export default function ContactPage() {
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`w-full px-3 py-2 rounded-xl bg-[#0b0f19] border ${
-                        errors.name ? 'border-rose-500' : 'border-slate-800'
-                      } text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500`}
+                      className={`w-full px-3.5 py-2 rounded-xl bg-[var(--bg-secondary)] border ${
+                        errors.name ? 'border-rose-500' : 'border-[var(--border-subtle)]'
+                      } text-xs focus:outline-none focus:border-[#FFD600]`}
                     />
                     {errors.name && (
                       <p className="text-[10px] text-rose-400 font-mono">{errors.name}</p>
@@ -266,8 +253,8 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-slate-300">
-                      Email Address <span className="text-rose-400">*</span>
+                    <label className="text-xs font-semibold">
+                      Email Address <span className="text-yellow-accent">*</span>
                     </label>
                     <input
                       type="email"
@@ -275,9 +262,9 @@ export default function ContactPage() {
                       placeholder="e.g. rahul@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`w-full px-3 py-2 rounded-xl bg-[#0b0f19] border ${
-                        errors.email ? 'border-rose-500' : 'border-slate-800'
-                      } text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500`}
+                      className={`w-full px-3.5 py-2 rounded-xl bg-[var(--bg-secondary)] border ${
+                        errors.email ? 'border-rose-500' : 'border-[var(--border-subtle)]'
+                      } text-xs focus:outline-none focus:border-[#FFD600]`}
                     />
                     {errors.email && (
                       <p className="text-[10px] text-rose-400 font-mono">{errors.email}</p>
@@ -286,8 +273,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-300">
-                    Subject <span className="text-rose-400">*</span>
+                  <label className="text-xs font-semibold">
+                    Subject <span className="text-yellow-accent">*</span>
                   </label>
                   <input
                     type="text"
@@ -295,9 +282,9 @@ export default function ContactPage() {
                     placeholder="Internship / Collaboration / Inquiry"
                     value={formData.subject}
                     onChange={handleChange}
-                    className={`w-full px-3 py-2 rounded-xl bg-[#0b0f19] border ${
-                      errors.subject ? 'border-rose-500' : 'border-slate-800'
-                    } text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500`}
+                    className={`w-full px-3.5 py-2 rounded-xl bg-[var(--bg-secondary)] border ${
+                      errors.subject ? 'border-rose-500' : 'border-[var(--border-subtle)]'
+                    } text-xs focus:outline-none focus:border-[#FFD600]`}
                   />
                   {errors.subject && (
                     <p className="text-[10px] text-rose-400 font-mono">{errors.subject}</p>
@@ -305,8 +292,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-300">
-                    Message <span className="text-rose-400">*</span>
+                  <label className="text-xs font-semibold">
+                    Message <span className="text-yellow-accent">*</span>
                   </label>
                   <textarea
                     rows={4}
@@ -314,9 +301,9 @@ export default function ContactPage() {
                     placeholder="Tell me about the opportunity or what you'd like to collaborate on..."
                     value={formData.message}
                     onChange={handleChange}
-                    className={`w-full px-3 py-2 rounded-xl bg-[#0b0f19] border ${
-                      errors.message ? 'border-rose-500' : 'border-slate-800'
-                    } text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 leading-relaxed`}
+                    className={`w-full px-3.5 py-2 rounded-xl bg-[var(--bg-secondary)] border ${
+                      errors.message ? 'border-rose-500' : 'border-[var(--border-subtle)]'
+                    } text-xs focus:outline-none focus:border-[#FFD600] leading-relaxed`}
                   />
                   {errors.message && (
                     <p className="text-[10px] text-rose-400 font-mono">{errors.message}</p>
@@ -326,7 +313,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:bg-sky-800 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 px-4 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] disabled:opacity-60 text-[#080808] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
                 >
                   {isSubmitting ? (
                     <span>Sending...</span>
@@ -337,11 +324,8 @@ export default function ContactPage() {
                     </>
                   )}
                 </button>
-
               </form>
-
             </div>
-
           </div>
 
         </div>

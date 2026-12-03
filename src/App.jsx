@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,27 +8,49 @@ import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import SkillsPage from './pages/SkillsPage';
+import TechnicalStackPage from './pages/TechnicalStackPage';
+import CodingProfilePage from './pages/CodingProfilePage';
 import ProjectsPage from './pages/ProjectsPage';
 import EducationPage from './pages/EducationPage';
 import CertificatesPage from './pages/CertificatesPage';
-import ProfilesPage from './pages/ProfilesPage';
 import ResumePage from './pages/ResumePage';
 import ContactPage from './pages/ContactPage';
 
 function AppContent() {
-  // Ensure document always has dark mode class
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio_theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
   useEffect(() => {
-    document.documentElement.classList.add('dark');
-  }, []);
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('portfolio_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0f19] text-slate-200">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-200">
       
       {/* Scroll restoration helper */}
       <ScrollToTop />
 
       {/* Top Navigation */}
-      <Navbar />
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       {/* Main Multi-Page Router View */}
       <main className="flex-grow">
@@ -36,10 +58,13 @@ function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/technical-stack" element={<TechnicalStackPage />} />
+          <Route path="/coding-profile" element={<CodingProfilePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/education" element={<EducationPage />} />
           <Route path="/certificates" element={<CertificatesPage />} />
-          <Route path="/profiles" element={<ProfilesPage />} />
+          <Route path="/certifications" element={<CertificatesPage />} />
+          <Route path="/profiles" element={<CodingProfilePage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
           

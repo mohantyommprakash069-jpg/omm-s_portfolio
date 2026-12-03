@@ -2,12 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-main: #F6F6F2;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #ECECE4;
+  --text-main: #0D0D0D;
+  --text-secondary: #4B4B4B;
+  --accent-yellow: #FFD600;
+  --accent-text: #8F7200;
+  --border-subtle: #D9D9CE;
+  --frame-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --frame-hover-shadow: 0 8px 24px rgba(255, 214, 0, 0.28);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-main: #080808;
+  --bg-card: #080808;
+  --bg-secondary: #151515;
+  --text-main: #FFFFFF;
+  --text-secondary: #BDBDBD;
+  --accent-yellow: #FFD600;
+  --accent-text: #FFD600;
+  --border-subtle: #262626;
+  --frame-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  --frame-hover-shadow: 0 0 20px rgba(255, 214, 0, 0.22);
+}
+
 @layer base {
-  html {
-    color-scheme: dark;
-  }
   body {
-    @apply bg-[#0b0f19] text-slate-200 antialiased overflow-x-hidden selection:bg-sky-500 selection:text-white;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply antialiased overflow-x-hidden transition-colors duration-200;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 }
@@ -18,23 +44,76 @@
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #2E2E2E;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #FFD600;
 }
 
-/* Clean Dark Card utility */
-.card-dark {
-  @apply bg-[#111726] border border-slate-800/80 rounded-2xl transition-all duration-200;
+/* Premium Black & Yellow Rounded Frame Design */
+.by-frame {
+  background-color: var(--bg-card);
+  border: 2px solid #FFD600;
+  border-radius: 28px;
+  color: var(--text-main);
+  box-shadow: var(--frame-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.card-dark-hover {
-  @apply hover:border-slate-700 hover:bg-[#141c2e];
+.by-frame-hover:hover {
+  border-color: #FFE44D;
+  box-shadow: var(--frame-hover-shadow);
+  transform: translateY(-2px);
+}
+
+/* Compact ~4x4 cm square/tile card frame */
+.by-card-compact {
+  background-color: var(--bg-card);
+  border: 2px solid #FFD600;
+  border-radius: 25px;
+  color: var(--text-main);
+  box-shadow: var(--frame-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.by-card-compact:hover {
+  border-color: #FFE44D;
+  box-shadow: var(--frame-hover-shadow);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.by-secondary-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.text-yellow-accent {
+  color: var(--accent-text);
+}
+
+/* Subtle page fade-in */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideIn 0.22s ease-out forwards;
 }
 
 /* Print styles for Resume */
