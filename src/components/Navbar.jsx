@@ -1,59 +1,47 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
-  { name: 'Skills', path: '/skills' },
-  { name: 'Technical Stack', path: '/technical-stack' },
-  { name: 'Coding Profile', path: '/coding-profile' },
+  { name: 'Skills & Technical Stack', path: '/skills' },
   { name: 'Projects', path: '/projects' },
   { name: 'Education', path: '/education' },
   { name: 'Certifications', path: '/certificates' },
   { name: 'Contact', path: '/contact' },
 ];
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar() {
+  const { personal } = portfolioData;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-200 border-b border-[var(--border-subtle)] ${
-        scrolled
-          ? 'bg-[var(--bg-main)]/95 backdrop-blur-md shadow-md py-2.5'
-          : 'bg-[var(--bg-main)] py-3'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-3 sm:px-5">
-        <div className="flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[#222222] py-2.5 no-print">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3">
           
-          {/* Compact Brand Logo */}
+          {/* Brand */}
           <Link to="/" className="flex items-center gap-2 shrink-0 group">
-            <div className="w-8 h-8 rounded-xl bg-[#080808] border-2 border-[#FFD600] flex items-center justify-center text-[#FFD600] font-mono text-xs font-bold group-hover:scale-105 transition-transform">
+            <span className="w-7 h-7 rounded-lg bg-[#111111] border border-[#FFD600]/70 flex items-center justify-center text-[#FFD600] font-mono text-[11px] font-bold">
               OPM
-            </div>
-            <span className="font-bold text-sm tracking-tight whitespace-nowrap group-hover:text-yellow-accent transition-colors hidden sm:inline xl:inline">
+            </span>
+            <span className="font-bold text-sm text-white group-hover:text-[#FFD600] transition-colors whitespace-nowrap">
               Omm Prakash
             </span>
           </Link>
 
-          {/* Desktop Compact Single-Line Navigation (No cutoff on 1024px+ laptops) */}
+          {/* Desktop Navigation (7 items) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[var(--bg-secondary)] px-1.5 py-1 rounded-full border border-[#FFD600]/40 overflow-x-auto scrollbar-none"
+            className="hidden lg:flex items-center gap-1"
           >
             {navLinks.map((link) => (
               <NavLink
@@ -61,10 +49,10 @@ export default function Navbar({ theme, toggleTheme }) {
                 to={link.path}
                 end={link.path === '/'}
                 className={({ isActive }) =>
-                  `px-2 xl:px-2.5 py-1 rounded-full text-[11px] xl:text-xs whitespace-nowrap transition-all duration-150 ${
+                  `px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'bg-[#FFD600] text-[#080808] font-bold shadow-sm'
-                      : 'text-[var(--text-main)] hover:text-[#FFD600] font-medium'
+                      ? 'bg-[#FFD600] text-[#080808] font-bold'
+                      : 'text-[#BDBDBD] hover:text-white hover:bg-[#141414]'
                   }`
                 }
               >
@@ -73,24 +61,33 @@ export default function Navbar({ theme, toggleTheme }) {
             ))}
           </nav>
 
-          {/* Right Controls: Theme Toggle + Mobile Menu */}
+          {/* Top-Right Social Media Icons (LinkedIn & GitHub) + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/60 hover:border-[#FFD600] text-yellow-accent transition-colors"
-              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            <a
+              href={personal.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
+              aria-label="LinkedIn"
+              title="LinkedIn"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#FFD600]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[#080808]" />
-              )}
-            </button>
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href={personal.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/60 text-[var(--text-main)]"
+              className="lg:hidden p-1.5 rounded-lg bg-[#111111] border border-[#242424] text-white hover:border-[#FFD600] transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -100,10 +97,10 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
       </div>
 
-      {/* Collapsible Mobile / Tablet Drawer */}
+      {/* Collapsible Mobile / Tablet Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[var(--bg-card)] border-t border-[#FFD600]/40 px-4 py-4 page-enter">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+        <div className="lg:hidden bg-[#0E0E0E] border-t border-[#222222] px-4 py-3 page-enter">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
@@ -111,33 +108,16 @@ export default function Navbar({ theme, toggleTheme }) {
                 end={link.path === '/'}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `px-3 py-2 rounded-xl text-xs font-medium text-center transition-colors border ${
+                  `px-3 py-2 rounded-lg text-xs text-center transition-colors border ${
                     isActive
                       ? 'bg-[#FFD600] text-[#080808] border-[#FFD600] font-bold'
-                      : 'bg-[var(--bg-secondary)] text-[var(--text-main)] border-[var(--border-subtle)] hover:border-[#FFD600]'
+                      : 'bg-[#111111] text-[#BDBDBD] border-[#242424] hover:text-white'
                   }`
                 }
               >
                 {link.name}
               </NavLink>
             ))}
-          </div>
-
-          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex gap-2">
-            <Link
-              to="/resume"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-secondary)] text-center border border-[#FFD600]/50"
-            >
-              Resume / CV
-            </Link>
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 py-2 rounded-xl text-xs font-bold bg-[#FFD600] text-[#080808] text-center"
-            >
-              Contact Me
-            </Link>
           </div>
         </div>
       )}

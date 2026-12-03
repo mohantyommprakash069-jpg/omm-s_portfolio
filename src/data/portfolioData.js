@@ -379,75 +379,73 @@ export const portfolioData = {
   technicalStackCategories: [
     {
       category: "Programming Languages",
-      shortLabel: "Language",
       items: [
-        { name: "Python", iconKey: "python", label: "Language" },
-        { name: "Java", iconKey: "java", label: "Language" },
-        { name: "C", iconKey: "c", label: "Language" },
-        { name: "JavaScript", iconKey: "javascript", label: "Language" },
-        { name: "SQL", iconKey: "sql", label: "Query Lang" },
-        { name: "HTML", iconKey: "html", label: "Markup" },
-        { name: "CSS", iconKey: "css", label: "Styling" }
+        { name: "Python", iconKey: "python" },
+        { name: "Java", iconKey: "java" },
+        { name: "C", iconKey: "c" },
+        { name: "JavaScript", iconKey: "javascript" },
+        { name: "SQL", iconKey: "sql" },
+        { name: "HTML", iconKey: "html" },
+        { name: "CSS", iconKey: "css" }
       ]
     },
     {
       category: "Frontend Development",
-      shortLabel: "Frontend",
       items: [
-        { name: "HTML5", iconKey: "html", label: "Frontend" },
-        { name: "CSS3", iconKey: "css", label: "Frontend" },
-        { name: "JavaScript (ES6+)", iconKey: "javascript", label: "Frontend" },
-        { name: "React", iconKey: "react", label: "UI Library" },
-        { name: "Tailwind CSS", iconKey: "tailwind", label: "CSS Framework" },
-        { name: "Chart.js", iconKey: "chartjs", label: "Data Viz" }
+        { name: "HTML5", iconKey: "html" },
+        { name: "CSS3", iconKey: "css" },
+        { name: "JavaScript (ES6+)", iconKey: "javascript" },
+        { name: "React", iconKey: "react" },
+        { name: "Tailwind CSS", iconKey: "tailwind" },
+        { name: "Chart.js", iconKey: "chartjs" }
       ]
     },
     {
       category: "Backend Development",
-      shortLabel: "Backend",
       items: [
-        { name: "Python Backend", iconKey: "python", label: "Backend" }
+        { name: "Python Backend Development", iconKey: "python" }
       ]
     },
     {
-      category: "AI & Machine Learning",
-      shortLabel: "AI / ML",
+      category: "Data Science & AI/ML",
       items: [
-        { name: "Machine Learning", iconKey: "ml", label: "AI & ML" },
-        { name: "Deep Learning", iconKey: "dl", label: "AI & ML" },
-        { name: "ANN", iconKey: "neural", label: "Neural Net" },
-        { name: "CNN", iconKey: "vision", label: "Vision Net" },
-        { name: "RNN", iconKey: "sequence", label: "Sequence Net" },
-        { name: "LSTM", iconKey: "sequence", label: "Recurrent Net" },
-        { name: "GRU", iconKey: "sequence", label: "Recurrent Net" },
-        { name: "Scikit-learn", iconKey: "sklearn", label: "ML Library" },
-        { name: "TensorFlow.js", iconKey: "tensorflow", label: "Web ML" },
-        { name: "NumPy", iconKey: "numpy", label: "Scientific" },
-        { name: "Pandas", iconKey: "pandas", label: "Dataframes" },
-        { name: "Matplotlib", iconKey: "matplotlib", label: "Plotting" },
-        { name: "Data Preprocessing", iconKey: "pipeline", label: "ML Pipeline" },
-        { name: "Model Evaluation", iconKey: "metrics", label: "ML Metrics" }
+        { name: "Machine Learning", iconKey: "ml" },
+        { name: "Deep Learning", iconKey: "dl" },
+        { name: "ANN", iconKey: "neural" },
+        { name: "CNN", iconKey: "vision" },
+        { name: "RNN", iconKey: "sequence" },
+        { name: "LSTM", iconKey: "sequence" },
+        { name: "GRU", iconKey: "sequence" },
+        { name: "Scikit-learn", iconKey: "sklearn" },
+        { name: "TensorFlow.js", iconKey: "tensorflow" },
+        { name: "NumPy", iconKey: "numpy" },
+        { name: "Pandas", iconKey: "pandas" },
+        { name: "Matplotlib", iconKey: "matplotlib" }
       ]
     },
     {
       category: "Databases",
-      shortLabel: "Database",
       items: [
-        { name: "MySQL", iconKey: "mysql", label: "Database" },
-        { name: "SQL", iconKey: "sql", label: "Relational DB" }
+        { name: "MySQL", iconKey: "mysql" }
       ]
     },
     {
       category: "Development Tools",
-      shortLabel: "Dev Tool",
       items: [
-        { name: "Git", iconKey: "git", label: "Version Ctrl" },
-        { name: "GitHub", iconKey: "github", label: "Code Hosting" },
-        { name: "VS Code", iconKey: "vscode", label: "IDE" },
-        { name: "Jupyter Notebook", iconKey: "jupyter", label: "Notebooks" },
-        { name: "Google Colab", iconKey: "colab", label: "Cloud GPU" },
-        { name: "Microsoft Excel", iconKey: "excel", label: "Analytics" },
-        { name: "Tableau", iconKey: "tableau", label: "BI Tool" }
+        { name: "Git", iconKey: "git" },
+        { name: "GitHub", iconKey: "github" },
+        { name: "VS Code", iconKey: "vscode" },
+        { name: "Jupyter Notebook", iconKey: "jupyter" },
+        { name: "Google Colab", iconKey: "colab" }
+      ]
+    },
+    {
+      category: "Other Existing Skills",
+      items: [
+        { name: "Data Preprocessing", iconKey: "pipeline" },
+        { name: "Model Training & Evaluation", iconKey: "metrics" },
+        { name: "Microsoft Excel", iconKey: "excel" },
+        { name: "Tableau", iconKey: "tableau" }
       ]
     }
   ]

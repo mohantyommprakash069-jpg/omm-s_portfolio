@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import {
-  X, Play, CheckCircle2, ExternalLink
-} from 'lucide-react';
+import { X, Play, CheckCircle2, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 
 export default function ProjectDemoModal({ project, onClose }) {
   if (!project) return null;
 
-  // Interactive Simulator State for Smart Home Energy Predictor
   const [homeSqft, setHomeSqft] = useState(1500);
   const [occupants, setOccupants] = useState(3);
   const [ambientTemp, setAmbientTemp] = useState(32);
@@ -23,65 +20,57 @@ export default function ProjectDemoModal({ project, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm page-enter">
-      <div className="by-frame relative w-full max-w-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div className="minimal-card border-[#333333] relative w-full max-w-2xl overflow-hidden max-h-[88vh] flex flex-col">
         
-        {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 bg-[var(--bg-secondary)] border-b border-[#FFD600]/40 shrink-0">
+        {/* Header */}
+        <div className="flex items-center justify-between p-5 bg-[#151515] border-b border-[#242424] shrink-0">
           <div>
-            <span className="text-[10px] font-mono uppercase font-bold text-yellow-accent block">
+            <span className="text-[10px] font-mono uppercase font-bold text-[#FFD600] block">
               {project.badge} • {project.category}
             </span>
-            <h3 className="text-base sm:text-lg font-bold mt-0.5">
+            <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
               {project.title}
             </h3>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-[var(--bg-card)] border border-[#FFD600]/60 hover:border-[#FFD600] transition-colors"
+            className="p-1.5 rounded-lg bg-[#111111] border border-[#282828] text-[#BDBDBD] hover:text-white hover:border-[#FFD600] transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto text-xs">
-          
-          {/* Summary */}
-          <p className="text-sm leading-relaxed text-muted">
+        {/* Body */}
+        <div className="p-5 space-y-4 overflow-y-auto text-xs">
+          <p className="text-sm leading-relaxed text-[#BDBDBD]">
             {project.summary}
           </p>
 
-          {/* Problem & Solution */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="by-secondary-box p-3.5 space-y-1">
-              <span className="font-bold text-yellow-accent block text-[11px] font-mono uppercase">
+            <div className="p-3.5 rounded-xl bg-[#161616] border border-[#242424] space-y-1">
+              <span className="font-bold text-[#FFD600] block text-[11px] font-mono uppercase">
                 Problem Statement
               </span>
-              <p className="text-muted leading-relaxed">
-                {project.problem}
-              </p>
+              <p className="text-[#BDBDBD] leading-relaxed">{project.problem}</p>
             </div>
-            <div className="by-secondary-box p-3.5 space-y-1">
-              <span className="font-bold text-yellow-accent block text-[11px] font-mono uppercase">
+            <div className="p-3.5 rounded-xl bg-[#161616] border border-[#242424] space-y-1">
+              <span className="font-bold text-[#FFD600] block text-[11px] font-mono uppercase">
                 Engineered Solution
               </span>
-              <p className="text-muted leading-relaxed">
-                {project.solution}
-              </p>
+              <p className="text-[#BDBDBD] leading-relaxed">{project.solution}</p>
             </div>
           </div>
 
-          {/* Features */}
           {project.features && (
             <div className="space-y-2">
-              <h4 className="text-[11px] font-mono font-bold uppercase text-yellow-accent">
+              <h4 className="text-[11px] font-mono font-bold uppercase text-[#FFD600]">
                 Key Features
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {project.features.map((feat, idx) => (
-                  <li key={idx} className="flex items-start gap-1.5 text-muted">
+                  <li key={idx} className="flex items-start gap-1.5 text-[#BDBDBD]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#FFD600] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </li>
@@ -90,16 +79,15 @@ export default function ProjectDemoModal({ project, onClose }) {
             </div>
           )}
 
-          {/* Technologies */}
           <div className="space-y-1.5">
-            <h4 className="text-[11px] font-mono font-bold uppercase text-yellow-accent">
+            <h4 className="text-[11px] font-mono font-bold uppercase text-[#FFD600]">
               Technologies Used
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {project.technologies.map((tech, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--bg-secondary)] border border-[#FFD600]/40"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#181818] text-white border border-[#262626]"
                 >
                   {tech}
                 </span>
@@ -107,19 +95,18 @@ export default function ProjectDemoModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Interactive ML Simulator for Smart Home Energy Predictor */}
           {project.hasInteractiveDemo && project.id === 'smart-energy-predictor' && (
-            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-yellow-accent">
+            <div className="pt-3 border-t border-[#222222] space-y-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-[#FFD600]">
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Interactive Energy Prediction Simulator</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 by-secondary-box p-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#161616] border border-[#242424]">
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-muted">Home Area:</span>
-                    <span className="font-mono font-bold">{homeSqft} sq ft</span>
+                    <span className="text-[#BDBDBD]">Home Area:</span>
+                    <span className="font-mono font-bold text-white">{homeSqft} sq ft</span>
                   </div>
                   <input
                     type="range"
@@ -134,8 +121,8 @@ export default function ProjectDemoModal({ project, onClose }) {
 
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-muted">Occupants:</span>
-                    <span className="font-mono font-bold">{occupants} People</span>
+                    <span className="text-[#BDBDBD]">Occupants:</span>
+                    <span className="font-mono font-bold text-white">{occupants} People</span>
                   </div>
                   <input
                     type="range"
@@ -149,8 +136,8 @@ export default function ProjectDemoModal({ project, onClose }) {
 
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-muted">Ambient Temp:</span>
-                    <span className="font-mono font-bold">{ambientTemp}°C</span>
+                    <span className="text-[#BDBDBD]">Ambient Temp:</span>
+                    <span className="font-mono font-bold text-white">{ambientTemp}°C</span>
                   </div>
                   <input
                     type="range"
@@ -164,8 +151,8 @@ export default function ProjectDemoModal({ project, onClose }) {
 
                 <div className="space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-muted">Daily AC Usage:</span>
-                    <span className="font-mono font-bold">{acUsageHours} hrs</span>
+                    <span className="text-[#BDBDBD]">Daily AC Usage:</span>
+                    <span className="font-mono font-bold text-white">{acUsageHours} hrs</span>
                   </div>
                   <input
                     type="range"
@@ -179,33 +166,32 @@ export default function ProjectDemoModal({ project, onClose }) {
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="by-secondary-box p-3 border-[#FFD600]/50">
-                  <span className="text-[10px] uppercase font-mono text-muted block">Predicted Daily Usage</span>
-                  <div className="text-lg font-bold font-mono text-yellow-accent mt-0.5">
-                    {predictedDailyKwh} <span className="text-xs text-muted">kWh</span>
+                <div className="p-3 rounded-xl bg-[#161616] border border-[#242424]">
+                  <span className="text-[10px] uppercase font-mono text-[#BDBDBD] block">Predicted Daily Usage</span>
+                  <div className="text-lg font-bold font-mono text-[#FFD600] mt-0.5">
+                    {predictedDailyKwh} <span className="text-xs text-[#BDBDBD]">kWh</span>
                   </div>
                 </div>
 
-                <div className="by-secondary-box p-3 border-[#FFD600]/50">
-                  <span className="text-[10px] uppercase font-mono text-muted block">Estimated Monthly Cost</span>
-                  <div className="text-lg font-bold font-mono text-yellow-accent mt-0.5">
+                <div className="p-3 rounded-xl bg-[#161616] border border-[#242424]">
+                  <span className="text-[10px] uppercase font-mono text-[#BDBDBD] block">Estimated Monthly Cost</span>
+                  <div className="text-lg font-bold font-mono text-[#FFD600] mt-0.5">
                     ₹{monthlyCostInr}
                   </div>
                 </div>
               </div>
             </div>
           )}
-
         </div>
 
-        {/* Modal Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[var(--bg-secondary)] border-t border-[#FFD600]/40 shrink-0">
+        {/* Footer */}
+        <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[#151515] border-t border-[#242424] shrink-0">
           <div className="flex items-center gap-2">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-full bg-[var(--bg-card)] border-2 border-[#FFD600] text-xs font-bold flex items-center gap-1.5 hover:shadow-[0_0_10px_rgba(255,214,0,0.25)] transition-all"
+              className="px-3.5 py-1.5 rounded-lg bg-[#111111] border border-[#282828] hover:border-[#FFD600] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>GitHub Repository</span>
@@ -216,7 +202,7 @@ export default function ProjectDemoModal({ project, onClose }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Live Demo</span>
@@ -226,7 +212,7 @@ export default function ProjectDemoModal({ project, onClose }) {
 
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-semibold hover:border-[#FFD600] transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-[#111111] border border-[#282828] text-white text-xs font-medium hover:border-[#FFD600] transition-colors"
           >
             Close
           </button>

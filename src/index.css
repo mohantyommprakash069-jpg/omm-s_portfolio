@@ -2,109 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-main: #F6F6F2;
-  --bg-card: #FFFFFF;
-  --bg-secondary: #ECECE4;
-  --text-main: #0D0D0D;
-  --text-secondary: #4B4B4B;
-  --accent-yellow: #FFD600;
-  --accent-text: #8F7200;
-  --border-subtle: #D9D9CE;
-  --frame-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  --frame-hover-shadow: 0 8px 24px rgba(255, 214, 0, 0.28);
-}
-
-html.dark {
-  color-scheme: dark;
-  --bg-main: #080808;
-  --bg-card: #080808;
-  --bg-secondary: #151515;
-  --text-main: #FFFFFF;
-  --text-secondary: #BDBDBD;
-  --accent-yellow: #FFD600;
-  --accent-text: #FFD600;
-  --border-subtle: #262626;
-  --frame-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-  --frame-hover-shadow: 0 0 20px rgba(255, 214, 0, 0.22);
-}
-
 @layer base {
+  html {
+    color-scheme: dark;
+  }
   body {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    @apply antialiased overflow-x-hidden transition-colors duration-200;
+    background-color: #080808;
+    color: #FFFFFF;
+    @apply antialiased overflow-x-hidden selection:bg-[#FFD600] selection:text-[#080808];
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-main);
+  background: #080808;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2E2E2E;
+  background: #242424;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #FFD600;
 }
 
-/* Premium Black & Yellow Rounded Frame Design */
-.by-frame {
-  background-color: var(--bg-card);
-  border: 2px solid #FFD600;
-  border-radius: 28px;
-  color: var(--text-main);
-  box-shadow: var(--frame-shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+/* Clean Minimal Black & Yellow Panels */
+.minimal-card {
+  background-color: #111111;
+  border: 1px solid #242424;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.by-frame-hover:hover {
-  border-color: #FFE44D;
-  box-shadow: var(--frame-hover-shadow);
-  transform: translateY(-2px);
+.minimal-card-hover:hover {
+  border-color: rgba(255, 214, 0, 0.75);
+  transform: translateY(-1px);
 }
 
-/* Compact ~4x4 cm square/tile card frame */
-.by-card-compact {
-  background-color: var(--bg-card);
-  border: 2px solid #FFD600;
-  border-radius: 25px;
-  color: var(--text-main);
-  box-shadow: var(--frame-shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+.skill-chip {
+  background-color: #181818;
+  border: 1px solid #282828;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.by-card-compact:hover {
-  border-color: #FFE44D;
-  box-shadow: var(--frame-hover-shadow);
-  transform: translateY(-2px) scale(1.015);
+.skill-chip:hover {
+  border-color: rgba(255, 214, 0, 0.7);
+  background-color: #1E1E1E;
 }
 
-.by-secondary-box {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-}
-
-.text-muted {
-  color: var(--text-secondary);
-}
-
-.text-yellow-accent {
-  color: var(--accent-text);
-}
-
-/* Subtle page fade-in */
-@keyframes fadeSlideIn {
+@keyframes fadeInFast {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -113,10 +67,9 @@ html.dark {
 }
 
 .page-enter {
-  animation: fadeSlideIn 0.22s ease-out forwards;
+  animation: fadeInFast 0.18s ease-out forwards;
 }
 
-/* Print styles for Resume */
 @media print {
   body {
     background: white !important;
