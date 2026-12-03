@@ -4,11 +4,11 @@ import { portfolioData } from '../data/portfolioData';
 import ProjectDemoModal from '../components/ProjectDemoModal';
 import { GithubIcon } from '../components/BrandIcons';
 
-const projectIcons = {
-  'smart-energy-predictor': Zap,
-  'krishimitra-agri-system': Sprout,
-  'student-performance-analysis': BarChart3,
-  'nexa-ai': Bot,
+const projectVisuals = {
+  'smart-energy-predictor': { icon: Zap, tag: 'ML Regression' },
+  'krishimitra-agri-system': { icon: Sprout, tag: 'Agri-Tech AI' },
+  'student-performance-analysis': { icon: BarChart3, tag: 'BI & Analytics' },
+  'nexa-ai': { icon: Bot, tag: 'GenAI & RAG' },
 };
 
 export default function ProjectsPage() {
@@ -24,21 +24,19 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="py-6 md:py-8 page-enter">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="py-10 md:py-14 page-enter">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         
-        {/* Header + Filter */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[#1E1E1E]">
+        {/* Page Heading & Category Filters */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#292929]">
           <div>
-            <span className="text-[11px] font-mono uppercase text-[#FFD600] font-bold tracking-wider block">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FFD600] font-semibold block mb-2">
               Selected Work
             </span>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-              Projects
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight uppercase">
+              <span className="text-white">FEATURED </span>
+              <span className="text-[#FFD600]">PROJECTS</span>
             </h1>
-            <p className="text-xs text-[#BDBDBD] mt-0.5">
-              Click any project card to view full details, features, and architecture.
-            </p>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
@@ -46,10 +44,10 @@ export default function ProjectsPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   selectedCategory === cat
                     ? 'bg-[#FFD600] text-[#080808] font-bold'
-                    : 'bg-[#111111] text-[#BDBDBD] hover:text-white border border-[#242424]'
+                    : 'bg-[#111111] text-[#BDBDBD] hover:text-white border border-[#292929]'
                 }`}
               >
                 {cat}
@@ -58,10 +56,11 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        {/* Clean Compact Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-          {filteredProjects.map((project) => {
-            const IconComp = projectIcons[project.id] || Bot;
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredProjects.map((project, idx) => {
+            const visual = projectVisuals[project.id] || { icon: Bot, tag: project.category };
+            const IconComp = visual.icon;
             const isExternalDemo = project.demoUrl && project.demoUrl.startsWith('http');
 
             return (
@@ -76,50 +75,61 @@ export default function ProjectsPage() {
                     setActiveProject(project);
                   }
                 }}
-                className="minimal-card minimal-card-hover p-5 flex flex-col justify-between gap-4 cursor-pointer group"
+                className="surface-panel surface-panel-hover overflow-hidden flex flex-col justify-between cursor-pointer group"
               >
-                <div className="space-y-3">
-                  {/* Icon & Category */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-lg bg-[#181818] border border-[#282828] group-hover:border-[#FFD600] flex items-center justify-center text-[#FFD600] transition-colors">
-                      <IconComp className="w-4 h-4" />
+                <div>
+                  {/* Consistent Minimal Visual Header */}
+                  <div className="h-28 px-5 bg-[#0C0C0C] border-b border-[#242424] flex items-center justify-between">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-12 h-12 rounded-xl bg-[#161616] border border-[#292929] group-hover:border-[#FFD600] flex items-center justify-center text-[#FFD600] transition-colors">
+                        <IconComp className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFD600] font-bold block">
+                          0{idx + 1} • {visual.tag}
+                        </span>
+                        <span className="text-xs text-[#BDBDBD] font-mono">
+                          {project.status}
+                        </span>
+                      </div>
                     </div>
-                    <span className="text-[10px] font-mono text-[#BDBDBD] px-2 py-0.5 rounded bg-[#181818] border border-[#262626]">
+
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-mono bg-[#161616] border border-[#292929] text-[#BDBDBD]">
                       {project.category}
                     </span>
                   </div>
 
-                  {/* Title & Existing Short Description */}
-                  <div className="space-y-1.5">
-                    <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFD600] transition-colors leading-snug">
+                  {/* Body */}
+                  <div className="p-5 space-y-3">
+                    <h2 className="font-display text-lg font-bold text-white group-hover:text-[#FFD600] transition-colors leading-snug">
                       {project.title}
                     </h2>
-                    <p className="text-xs text-[#BDBDBD] leading-relaxed line-clamp-3">
+
+                    <p className="text-xs sm:text-sm text-[#BDBDBD] leading-relaxed line-clamp-3">
                       {project.summary}
                     </p>
-                  </div>
 
-                  {/* Technologies Used */}
-                  <div className="flex flex-wrap gap-1">
-                    {project.technologies.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#181818] text-[#BDBDBD] border border-[#262626]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.technologies.map((tech, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#161616] text-white/90 border border-[#292929]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Links Row */}
+                {/* Footer Links */}
                 <div
-                  className="pt-3 border-t border-[#1E1E1E] flex items-center justify-between gap-2"
+                  className="px-5 py-3.5 bg-[#0D0D0D] border-t border-[#242424] flex items-center justify-between gap-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
                     onClick={() => setActiveProject(project)}
-                    className="px-3 py-1.5 rounded-lg bg-[#181818] hover:border-[#FFD600] text-white text-xs font-medium flex items-center gap-1.5 border border-[#282828] transition-colors"
+                    className="btn-outline px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                   >
                     <Eye className="w-3.5 h-3.5 text-[#FFD600]" />
                     <span>View Details</span>
@@ -131,7 +141,7 @@ export default function ProjectsPage() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-[#181818] hover:border-[#FFD600] text-white text-xs font-medium flex items-center gap-1.5 border border-[#282828] transition-colors"
+                        className="btn-outline px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
                         <GithubIcon className="w-3.5 h-3.5" />
                         <span>GitHub</span>
@@ -143,7 +153,7 @@ export default function ProjectsPage() {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        className="btn-yellow px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Live Demo</span>
@@ -151,7 +161,7 @@ export default function ProjectsPage() {
                     ) : project.hasInteractiveDemo ? (
                       <button
                         onClick={() => setActiveProject(project)}
-                        className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        className="btn-yellow px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Live Demo</span>
@@ -166,7 +176,7 @@ export default function ProjectsPage() {
 
       </div>
 
-      {/* Project Detail & Simulator Modal */}
+      {/* Project Detail Modal */}
       {activeProject && (
         <ProjectDemoModal
           project={activeProject}

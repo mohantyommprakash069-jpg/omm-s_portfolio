@@ -24,21 +24,21 @@ export default function Navbar() {
   }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#080808]/95 backdrop-blur-md border-b border-[#222222] py-2.5 no-print">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <header className="sticky top-0 z-50 bg-[#080808]/90 backdrop-blur-md border-b border-[#292929] py-3 no-print">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2 shrink-0 group">
-            <span className="w-7 h-7 rounded-lg bg-[#111111] border border-[#FFD600]/70 flex items-center justify-center text-[#FFD600] font-mono text-[11px] font-bold">
+          {/* Left: Logo + Name */}
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            <span className="w-8 h-8 rounded-lg bg-[#111111] border border-[#FFD600]/80 flex items-center justify-center text-[#FFD600] font-mono text-xs font-bold group-hover:shadow-[0_0_12px_rgba(255,214,0,0.3)] transition-all">
               OPM
             </span>
-            <span className="font-bold text-sm text-white group-hover:text-[#FFD600] transition-colors whitespace-nowrap">
+            <span className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#FFD600] transition-colors whitespace-nowrap">
               Omm Prakash
             </span>
           </Link>
 
-          {/* Desktop Navigation (7 items) */}
+          {/* Center: Compact Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-1"
@@ -49,10 +49,10 @@ export default function Navbar() {
                 to={link.path}
                 end={link.path === '/'}
                 className={({ isActive }) =>
-                  `px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${
+                  `px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all duration-150 ${
                     isActive
-                      ? 'bg-[#FFD600] text-[#080808] font-bold'
-                      : 'text-[#BDBDBD] hover:text-white hover:bg-[#141414]'
+                      ? 'text-[#FFD600] font-bold bg-[#111111] border border-[#FFD600]/40'
+                      : 'text-white/85 hover:text-[#FFD600] hover:bg-[#111111]/60 font-medium'
                   }`
                 }
               >
@@ -61,33 +61,33 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Top-Right Social Media Icons (LinkedIn & GitHub) + Mobile Toggle */}
+          {/* Right: GitHub & LinkedIn Icons + Mobile Menu */}
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={personal.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-
             <a
               href={personal.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
+              className="p-2 rounded-lg bg-[#111111] border border-[#292929] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-all"
               aria-label="GitHub"
               title="GitHub"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
 
+            <a
+              href={personal.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-[#111111] border border-[#292929] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-all"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 rounded-lg bg-[#111111] border border-[#242424] text-white hover:border-[#FFD600] transition-colors"
+              className="lg:hidden p-2 rounded-lg bg-[#111111] border border-[#292929] text-white hover:border-[#FFD600] transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -97,9 +97,9 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Collapsible Mobile / Tablet Menu */}
+      {/* Mobile Collapsible Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0E0E0E] border-t border-[#222222] px-4 py-3 page-enter">
+        <div className="lg:hidden bg-[#0E0E0E] border-t border-[#292929] px-4 py-3 page-enter">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             {navLinks.map((link) => (
               <NavLink
@@ -111,7 +111,7 @@ export default function Navbar() {
                   `px-3 py-2 rounded-lg text-xs text-center transition-colors border ${
                     isActive
                       ? 'bg-[#FFD600] text-[#080808] border-[#FFD600] font-bold'
-                      : 'bg-[#111111] text-[#BDBDBD] border-[#242424] hover:text-white'
+                      : 'bg-[#111111] text-white/90 border-[#292929] hover:border-[#FFD600] hover:text-[#FFD600]'
                   }`
                 }
               >

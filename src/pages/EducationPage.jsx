@@ -6,44 +6,47 @@ export default function EducationPage() {
   const { education } = portfolioData;
 
   return (
-    <div className="py-4 md:py-5 page-enter">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
+    <div className="py-10 md:py-14 page-enter">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         
-        {/* Header */}
-        <div className="pb-2 border-b border-[#1E1E1E]">
-          <span className="text-[11px] font-mono uppercase text-[#FFD600] font-bold tracking-wider block">
-            Academic Background
+        {/* Page Heading */}
+        <div className="pb-6 border-b border-[#292929]">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FFD600] font-semibold block mb-2">
+            Academic Milestones
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            Education
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight uppercase text-white">
+            EDUCAT<span className="text-[#FFD600]">ION</span>
           </h1>
+          <p className="text-xs sm:text-sm text-[#BDBDBD] mt-2">
+            Engineering degree and school academics in Odisha, India.
+          </p>
         </div>
 
-        {/* Clean Compact Timeline */}
-        <div className="relative pl-5 border-l border-[#2A2A2A] space-y-3.5">
+        {/* Minimal Structured Timeline */}
+        <div className="relative pl-6 border-l border-[#292929] space-y-8">
           {education.map((item, idx) => (
             <div key={item.id} className="relative">
               <div
-                className={`absolute -left-[25px] top-4 w-2.5 h-2.5 rounded-full border-2 border-[#080808] ${
-                  idx === 0 ? 'bg-[#FFD600]' : 'bg-[#555555]'
+                className={`absolute -left-[30px] top-1.5 w-3 h-3 rounded-full border-2 border-[#080808] ${
+                  idx === 0 ? 'bg-[#FFD600] shadow-[0_0_12px_rgba(255,214,0,0.45)]' : 'bg-[#444444]'
                 }`}
               />
 
-              <div className="minimal-card minimal-card-hover p-4 sm:p-5 space-y-2">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <div className="flex items-center gap-2">
+              <div className="pb-6 border-b border-[#1E1E1E] last:border-b-0 space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
                     {idx === 0 ? (
-                      <GraduationCap className="w-4 h-4 text-[#FFD600] shrink-0" />
+                      <GraduationCap className="w-5 h-5 text-[#FFD600] shrink-0" />
                     ) : (
                       <School className="w-4 h-4 text-[#FFD600] shrink-0" />
                     )}
-                    <h2 className="text-sm sm:text-base font-bold text-white">
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-white">
                       {item.degree}
                     </h2>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="px-2.5 py-0.5 rounded bg-[#181818] border border-[#FFD600]/50 text-[#FFD600] font-mono text-xs font-bold">
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="px-3 py-1 rounded-md bg-[#111111] border border-[#FFD600]/50 text-[#FFD600] font-mono text-xs font-bold">
                       {item.score}
                     </span>
                     <span className="text-xs font-mono text-[#BDBDBD]">
@@ -52,18 +55,18 @@ export default function EducationPage() {
                   </div>
                 </div>
 
-                <div className="text-xs text-[#BDBDBD] font-medium">
+                <p className="text-sm text-white/90 font-medium">
                   {item.institution}
-                </div>
+                </p>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[11px] text-[#BDBDBD]">
+                <ul className="space-y-1 text-xs sm:text-sm text-[#BDBDBD] pt-1">
                   {item.highlights.map((point, pIdx) => (
-                    <span key={pIdx} className="flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-[#FFD600]" />
+                    <li key={pIdx} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD600] mt-2 shrink-0" />
                       <span>{point}</span>
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
           ))}

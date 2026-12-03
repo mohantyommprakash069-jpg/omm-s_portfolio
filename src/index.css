@@ -14,6 +14,10 @@
   }
 }
 
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -23,42 +27,75 @@
   background: #080808;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242424;
+  background: #292929;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #FFD600;
 }
 
-/* Clean Minimal Black & Yellow Panels */
-.minimal-card {
+/* Consistent Black & Yellow Surface Panels */
+.surface-panel {
   background-color: #111111;
-  border: 1px solid #242424;
-  border-radius: 14px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.minimal-card-hover:hover {
+.surface-panel-hover:hover {
   border-color: rgba(255, 214, 0, 0.75);
-  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(255, 214, 0, 0.08);
+  transform: translateY(-2px);
 }
 
+/* Compact Tech Skill Chip */
 .skill-chip {
-  background-color: #181818;
-  border: 1px solid #282828;
-  border-radius: 8px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  background-color: #161616;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .skill-chip:hover {
   border-color: rgba(255, 214, 0, 0.7);
-  background-color: #1E1E1E;
+  background-color: #1C1C1C;
 }
 
-@keyframes fadeInFast {
+/* Buttons with gentle yellow glow */
+.btn-yellow {
+  background-color: #FFD600;
+  color: #080808;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-yellow:hover {
+  background-color: #FFE44D;
+  box-shadow: 0 0 22px rgba(255, 214, 0, 0.32);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #292929;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-outline:hover {
+  border-color: #FFD600;
+  color: #FFD600;
+  box-shadow: 0 0 18px rgba(255, 214, 0, 0.16);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeInSmooth {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -67,7 +104,7 @@
 }
 
 .page-enter {
-  animation: fadeInFast 0.18s ease-out forwards;
+  animation: fadeInSmooth 0.26s ease-out forwards;
 }
 
 @media print {

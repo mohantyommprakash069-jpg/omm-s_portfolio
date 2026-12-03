@@ -426,30 +426,45 @@ export const portfolioData = {
     {
       category: "Backend Development",
       items: [
-        { name: "Python Backend Development", iconKey: "python" }
+        { name: "Python Backend Development", iconKey: "python" },
+        { name: "Flask/FastAPI", iconKey: "python" }
       ]
     },
     {
-      category: "Data Science & AI/ML",
+      category: "AI & Machine Learning",
       items: [
         { name: "Machine Learning", iconKey: "ml" },
         { name: "Deep Learning", iconKey: "dl" },
-        { name: "ANN", iconKey: "neural" },
+        { name: "Artificial Neural Networks (ANN)", iconKey: "neural" },
         { name: "CNN", iconKey: "vision" },
         { name: "RNN", iconKey: "sequence" },
         { name: "LSTM", iconKey: "sequence" },
         { name: "GRU", iconKey: "sequence" },
+        { name: "Generative AI", iconKey: "ml" },
+        { name: "LLMs", iconKey: "neural" },
+        { name: "LangChain", iconKey: "pipeline" },
+        { name: "RAG", iconKey: "pipeline" },
         { name: "Scikit-learn", iconKey: "sklearn" },
-        { name: "TensorFlow.js", iconKey: "tensorflow" },
+        { name: "TensorFlow.js", iconKey: "tensorflow" }
+      ]
+    },
+    {
+      category: "Data Science & Analytics",
+      items: [
         { name: "NumPy", iconKey: "numpy" },
         { name: "Pandas", iconKey: "pandas" },
-        { name: "Matplotlib", iconKey: "matplotlib" }
+        { name: "Matplotlib", iconKey: "matplotlib" },
+        { name: "Data Preprocessing", iconKey: "pipeline" },
+        { name: "Model Training & Evaluation", iconKey: "metrics" },
+        { name: "Microsoft Excel", iconKey: "excel" },
+        { name: "Tableau", iconKey: "tableau" }
       ]
     },
     {
       category: "Databases",
       items: [
-        { name: "MySQL", iconKey: "mysql" }
+        { name: "MySQL", iconKey: "mysql" },
+        { name: "Vector Database", iconKey: "sql" }
       ]
     },
     {
@@ -460,15 +475,6 @@ export const portfolioData = {
         { name: "VS Code", iconKey: "vscode" },
         { name: "Jupyter Notebook", iconKey: "jupyter" },
         { name: "Google Colab", iconKey: "colab" }
-      ]
-    },
-    {
-      category: "Other Existing Skills",
-      items: [
-        { name: "Data Preprocessing", iconKey: "pipeline" },
-        { name: "Model Training & Evaluation", iconKey: "metrics" },
-        { name: "Microsoft Excel", iconKey: "excel" },
-        { name: "Tableau", iconKey: "tableau" }
       ]
     }
   ]
