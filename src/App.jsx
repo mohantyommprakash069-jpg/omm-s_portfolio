@@ -24,8 +24,8 @@ function AppContent() {
       <ScrollToTop />
       <Navbar />
 
-      {/* Centered Single-Screen Friendly Content Area */}
-      <main className="flex-grow flex flex-col justify-center">
+      {/* Standard Scrollable Content Area */}
+      <main className="flex-grow">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

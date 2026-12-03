@@ -20,16 +20,16 @@ export default function Profiles() {
         
         {/* Header */}
         <div className="mb-5">
-          <span className="text-[11px] font-mono uppercase text-yellow-accent font-bold tracking-wider block mb-0.5">
+          <span className="text-[11px] font-mono uppercase text-[#FFD600] font-bold tracking-wider block mb-0.5">
             Coding Profiles
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold">
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
             Developer & Coding Profiles
           </h2>
         </div>
 
-        {/* Compact ~4x4 cm Equal-Sized Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+        {/* Clean Compact Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
           {profiles.map((profile, idx) => {
             const IconComp = iconMap[profile.icon] || Globe;
             return (
@@ -38,28 +38,30 @@ export default function Profiles() {
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="by-card-compact p-3.5 min-h-[162px] flex flex-col items-center justify-between text-center group"
+                className="minimal-card minimal-card-hover p-4 flex flex-col justify-between gap-3 group"
               >
-                <div className="flex flex-col items-center gap-1.5 w-full">
-                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[#FFD600]/40 flex items-center justify-center text-[#FFD600]">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-lg bg-[#181818] border border-[#282828] group-hover:border-[#FFD600] flex items-center justify-center text-[#FFD600] shrink-0 transition-colors">
                     <IconComp className="w-4 h-4" />
                   </div>
-                  <h3 className="text-xs font-bold leading-tight">
-                    {profile.name}
-                  </h3>
-                  <p className="text-[10px] font-mono text-yellow-accent truncate w-full">
-                    @{profile.handle}
-                  </p>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold text-white leading-tight">
+                      {profile.name}
+                    </h3>
+                    <p className="text-[10px] font-mono text-[#BDBDBD] truncate">
+                      @{profile.handle}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="text-[10px] font-mono text-muted line-clamp-2">
+                <p className="text-[11px] text-[#BDBDBD] leading-snug line-clamp-2">
                   {profile.stats}
                 </p>
 
-                <span className="w-full py-1 px-2 rounded-full bg-[#FFD600] group-hover:bg-[#FFE44D] text-[#080808] text-[10px] font-bold flex items-center justify-center gap-1 transition-colors">
+                <div className="flex items-center justify-between pt-2 border-t border-[#1E1E1E] text-[11px] font-semibold text-[#FFD600]">
                   <span>View Profile</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
-                </span>
+                  <ExternalLink className="w-3 h-3" />
+                </div>
               </a>
             );
           })}

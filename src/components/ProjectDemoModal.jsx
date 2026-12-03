@@ -26,11 +26,16 @@ export default function ProjectDemoModal({ project, onClose }) {
         <div className="flex items-center justify-between p-5 bg-[#151515] border-b border-[#242424] shrink-0">
           <div>
             <span className="text-[10px] font-mono uppercase font-bold text-[#FFD600] block">
-              {project.badge} • {project.category}
+              {project.badge}
             </span>
             <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
               {project.title}
             </h3>
+            {project.tagline && (
+              <p className="text-xs text-[#BDBDBD] italic mt-0.5">
+                {project.tagline}
+              </p>
+            )}
           </div>
 
           <button
@@ -187,15 +192,17 @@ export default function ProjectDemoModal({ project, onClose }) {
         {/* Footer */}
         <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[#151515] border-t border-[#242424] shrink-0">
           <div className="flex items-center gap-2">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-lg bg-[#111111] border border-[#282828] hover:border-[#FFD600] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>GitHub Repository</span>
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-1.5 rounded-lg bg-[#111111] border border-[#282828] hover:border-[#FFD600] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>GitHub Repository</span>
+              </a>
+            )}
 
             {project.demoUrl && project.demoUrl.startsWith('http') && (
               <a
@@ -212,7 +219,7 @@ export default function ProjectDemoModal({ project, onClose }) {
 
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#111111] border border-[#282828] text-white text-xs font-medium hover:border-[#FFD600] transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-[#111111] border border-[#282828] text-white text-xs font-medium hover:border-[#FFD600] transition-colors ml-auto"
           >
             Close
           </button>

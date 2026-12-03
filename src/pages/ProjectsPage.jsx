@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Zap, Sprout, BarChart3, ExternalLink, Play } from 'lucide-react';
+import { Zap, Sprout, BarChart3, Bot, ExternalLink, Play, Eye } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import ProjectDemoModal from '../components/ProjectDemoModal';
 import { GithubIcon } from '../components/BrandIcons';
@@ -8,6 +8,7 @@ const projectIcons = {
   'smart-energy-predictor': Zap,
   'krishimitra-agri-system': Sprout,
   'student-performance-analysis': BarChart3,
+  'nexa-ai': Bot,
 };
 
 export default function ProjectsPage() {
@@ -15,7 +16,7 @@ export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
 
-  const categories = ['All', 'AI & Machine Learning', 'Agri-Tech & Web', 'Data Analytics'];
+  const categories = ['All', 'AI & Machine Learning', 'Generative AI', 'Agri-Tech & Web', 'Data Analytics'];
 
   const filteredProjects =
     selectedCategory === 'All'
@@ -23,8 +24,8 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="py-4 md:py-5 page-enter">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
+    <div className="py-6 md:py-8 page-enter">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         
         {/* Header + Filter */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[#1E1E1E]">
@@ -36,7 +37,7 @@ export default function ProjectsPage() {
               Projects
             </h1>
             <p className="text-xs text-[#BDBDBD] mt-0.5">
-              Click any project card to view full problem statement, architecture, and features.
+              Click any project card to view full details, features, and architecture.
             </p>
           </div>
 
@@ -58,9 +59,9 @@ export default function ProjectsPage() {
         </div>
 
         {/* Clean Compact Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
           {filteredProjects.map((project) => {
-            const IconComp = projectIcons[project.id] || BarChart3;
+            const IconComp = projectIcons[project.id] || Bot;
             const isExternalDemo = project.demoUrl && project.demoUrl.startsWith('http');
 
             return (
@@ -116,35 +117,47 @@ export default function ProjectsPage() {
                   className="pt-3 border-t border-[#1E1E1E] flex items-center justify-between gap-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => setActiveProject(project)}
                     className="px-3 py-1.5 rounded-lg bg-[#181818] hover:border-[#FFD600] text-white text-xs font-medium flex items-center gap-1.5 border border-[#282828] transition-colors"
                   >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                    <Eye className="w-3.5 h-3.5 text-[#FFD600]" />
+                    <span>View Details</span>
+                  </button>
 
-                  {isExternalDemo ? (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Live Demo</span>
-                    </a>
-                  ) : (
-                    <button
-                      onClick={() => setActiveProject(project)}
-                      className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Live Demo</span>
-                    </button>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-[#181818] hover:border-[#FFD600] text-white text-xs font-medium flex items-center gap-1.5 border border-[#282828] transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+
+                    {isExternalDemo ? (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Live Demo</span>
+                      </a>
+                    ) : project.hasInteractiveDemo ? (
+                      <button
+                        onClick={() => setActiveProject(project)}
+                        className="px-3 py-1.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>Live Demo</span>
+                      </button>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             );

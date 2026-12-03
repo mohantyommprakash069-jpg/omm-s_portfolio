@@ -44,21 +44,21 @@ export default function Hero() {
   }, [displayedText, isDeleting, phraseIndex]);
 
   return (
-    <section className="relative pt-5 pb-8 md:pt-8 md:pb-10">
+    <section className="pt-8 pb-10 md:pt-12 md:pb-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* Left Column: Intro (Compact for 1-screen laptop fit) */}
-          <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
             
             {/* Status pills */}
             <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-secondary)] border border-[#FFD600]/60">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-[#111111] border border-[#242424] text-white">
                 <span className="w-2 h-2 rounded-full bg-[#FFD600] animate-pulse"></span>
                 <span>{personal.availability}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-muted">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-[#111111] border border-[#242424] text-[#BDBDBD]">
                 <MapPin className="w-3 h-3 text-[#FFD600]" />
                 <span>{personal.location}</span>
               </span>
@@ -66,26 +66,26 @@ export default function Hero() {
 
             {/* Name & Title */}
             <div>
-              <p className="text-[11px] uppercase font-mono text-yellow-accent font-bold tracking-wider mb-1">
+              <p className="text-[11px] uppercase font-mono text-[#FFD600] font-bold tracking-wider mb-1.5">
                 {personal.title}
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight">
-                Hi, I'm <span className="text-yellow-accent">{personal.name}</span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                Hi, I'm <span className="text-[#FFD600]">{personal.name}</span>
               </h1>
               
               {/* Typewriter subtitle */}
-              <div className="mt-2 flex items-center justify-center lg:justify-start text-sm sm:text-base font-mono text-muted min-h-[26px]">
-                <span className="text-yellow-accent mr-2 font-bold">&gt;</span>
+              <div className="mt-2.5 flex items-center justify-center lg:justify-start text-sm sm:text-base font-mono text-[#BDBDBD] min-h-[28px]">
+                <span className="text-[#FFD600] mr-2 font-bold">&gt;</span>
                 <span>{displayedText}</span>
                 <span className="inline-block w-2 h-4 bg-[#FFD600] ml-1 animate-pulse"></span>
               </div>
             </div>
 
-            {/* Tagline & Student Bio */}
-            <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+            {/* Short Bio & Tagline */}
+            <p className="text-xs sm:text-sm text-[#BDBDBD] leading-relaxed max-w-xl mx-auto lg:mx-0">
               {personal.bioShort}
             </p>
-            <p className="text-xs italic text-muted max-w-xl mx-auto lg:mx-0 border-l-2 border-[#FFD600] pl-3">
+            <p className="text-xs italic text-[#BDBDBD] max-w-xl mx-auto lg:mx-0 border-l-2 border-[#FFD600] pl-3 text-left">
               "{personal.tagline}"
             </p>
 
@@ -93,7 +93,7 @@ export default function Hero() {
             <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               <Link
                 to="/projects"
-                className="px-4 py-2 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm"
+                className="px-5 py-2.5 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] font-bold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -101,9 +101,9 @@ export default function Hero() {
 
               <Link
                 to="/resume"
-                className="px-4 py-2 rounded-full bg-[var(--bg-card)] hover:bg-[var(--bg-secondary)] border-2 border-[#FFD600] font-semibold text-xs flex items-center gap-1.5 transition-all"
+                className="px-5 py-2.5 rounded-lg bg-[#111111] hover:border-[#FFD600] border border-[#242424] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
               >
-                <FileText className="w-3.5 h-3.5 text-yellow-accent" />
+                <FileText className="w-3.5 h-3.5 text-[#FFD600]" />
                 <span>Resume / CV</span>
               </Link>
 
@@ -112,7 +112,7 @@ export default function Hero() {
                   href={personal.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--bg-card)] border-2 border-[#FFD600] hover:shadow-[0_0_12px_rgba(255,214,0,0.28)] transition-all"
+                  className="p-2.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
                   aria-label="GitHub"
                   title="GitHub"
                 >
@@ -122,7 +122,7 @@ export default function Hero() {
                   href={personal.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--bg-card)] border-2 border-[#FFD600] hover:shadow-[0_0_12px_rgba(255,214,0,0.28)] transition-all"
+                  className="p-2.5 rounded-lg bg-[#111111] border border-[#242424] hover:border-[#FFD600] text-white hover:text-[#FFD600] transition-colors"
                   aria-label="LinkedIn"
                   title="LinkedIn"
                 >
@@ -131,17 +131,17 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Compact Stats Row */}
-            <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+            {/* Stats Row */}
+            <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
               {personal.stats.map((st, i) => (
-                <div key={i} className="by-frame by-frame-hover !rounded-[20px] p-3">
-                  <span className="block text-base font-extrabold text-yellow-accent font-mono">
+                <div key={i} className="minimal-card minimal-card-hover p-3">
+                  <span className="block text-base font-extrabold text-[#FFD600] font-mono">
                     {st.value}
                   </span>
-                  <span className="text-[11px] font-semibold block">
+                  <span className="text-[11px] font-semibold text-white block">
                     {st.label}
                   </span>
-                  <span className="text-[10px] text-muted block truncate">
+                  <span className="text-[10px] text-[#BDBDBD] block truncate">
                     {st.hint}
                   </span>
                 </div>
@@ -150,65 +150,65 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Black & Yellow Student Profile Frame with Real Photo */}
+          {/* Right Column: Clean Profile Card */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="by-frame by-frame-hover w-full max-w-sm p-5 space-y-4">
+            <div className="minimal-card minimal-card-hover w-full max-w-sm p-6 space-y-5">
               
-              {/* Photo & Identity */}
+              {/* Photo & Header */}
               <div className="flex items-center gap-3.5">
-                <div className="w-20 h-20 rounded-[20px] border-2 border-[#FFD600] overflow-hidden shrink-0 bg-[#151515]">
+                <div className="w-20 h-20 rounded-xl border-2 border-[#FFD600] overflow-hidden shrink-0 bg-[#181818]">
                   <img
                     src="/profile.jpg"
-                    alt="Omm Prakash Mohanty"
+                    alt={personal.name}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold leading-tight">
+                  <h2 className="text-base font-bold text-white leading-tight">
                     {personal.name}
                   </h2>
-                  <p className="text-xs text-yellow-accent font-semibold mt-0.5">
+                  <p className="text-xs text-[#FFD600] font-semibold mt-0.5">
                     B.Tech CSE (AI & ML)
                   </p>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-[11px] text-[#BDBDBD]">
                     GIET University, Gunupur
                   </p>
                 </div>
               </div>
 
               {/* Snapshot Details */}
-              <div className="by-secondary-box p-3 space-y-1.5 text-xs">
-                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
-                  <span className="text-muted">Degree</span>
-                  <span className="font-semibold">B.Tech 2025–2029</span>
+              <div className="p-3.5 rounded-xl bg-[#161616] border border-[#242424] space-y-2 text-xs">
+                <div className="flex justify-between py-1 border-b border-[#222222]">
+                  <span className="text-[#BDBDBD]">Degree</span>
+                  <span className="font-semibold text-white">B.Tech 2025–2029</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
-                  <span className="text-muted">Current CGPA</span>
-                  <span className="font-mono font-bold text-yellow-accent">8.20</span>
+                <div className="flex justify-between py-1 border-b border-[#222222]">
+                  <span className="text-[#BDBDBD]">Current CGPA</span>
+                  <span className="font-mono font-bold text-[#FFD600]">8.20</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
-                  <span className="text-muted">Primary Language</span>
-                  <span className="font-semibold">Python</span>
+                <div className="flex justify-between py-1 border-b border-[#222222]">
+                  <span className="text-[#BDBDBD]">Primary Language</span>
+                  <span className="font-semibold text-white">Python</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-muted">Focus Areas</span>
-                  <span className="font-medium">AI, ML, Python, Analytics</span>
+                  <span className="text-[#BDBDBD]">Focus Areas</span>
+                  <span className="font-medium text-white">AI, ML, Python, Analytics</span>
                 </div>
               </div>
 
-              {/* Quick Navigation inside Card */}
+              {/* Quick Navigation */}
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <Link
-                  to="/technical-stack"
-                  className="py-2 rounded-full bg-[var(--bg-secondary)] hover:border-[#FFD600] border border-[var(--border-subtle)] text-center font-semibold transition-colors"
+                  to="/about"
+                  className="py-2 rounded-lg bg-[#181818] hover:border-[#FFD600] border border-[#262626] text-center text-white font-semibold transition-colors"
                 >
-                  Technical Stack
+                  About Me
                 </Link>
                 <Link
-                  to="/coding-profile"
-                  className="py-2 rounded-full bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-center font-bold transition-colors"
+                  to="/education"
+                  className="py-2 rounded-lg bg-[#FFD600] hover:bg-[#FFE44D] text-[#080808] text-center font-bold transition-colors"
                 >
-                  Coding Profile
+                  Education
                 </Link>
               </div>
 

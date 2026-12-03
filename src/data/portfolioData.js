@@ -250,6 +250,29 @@ export const portfolioData = {
       hasInteractiveDemo: false,
       demoType: null,
       status: "Live on Netlify"
+    },
+    {
+      id: "nexa-ai",
+      title: "NexaAI – All-in-One Generative AI Assistant",
+      tagline: "One Platform. Five Powerful AI Capabilities.",
+      category: "Generative AI",
+      badge: "Generative AI | LLM | AI Assistant",
+      summary: "NexaAI is an integrated Generative AI-powered platform that combines five intelligent features into one application: Smart PDF Question Answering System, AI Chatbot Assistant, YouTube Video Summarizer, AI Code Explainer, and Smart Document Translator.",
+      problem: "Users and developers frequently switch between disconnected tools for PDF Q&A, AI chat, video summarization, code comprehension, and document translation.",
+      solution: "Engineered a unified Generative AI platform integrating LLMs, LangChain, Retrieval-Augmented Generation (RAG), Vector Databases, and a Python Flask/FastAPI backend into five seamless intelligent workflows.",
+      features: [
+        "Smart PDF Question Answering System",
+        "AI Chatbot Assistant",
+        "YouTube Video Summarizer",
+        "AI Code Explainer",
+        "Smart Document Translator"
+      ],
+      technologies: ["Python", "Generative AI", "LLMs", "LangChain", "RAG", "Vector Database", "Flask/FastAPI"],
+      githubUrl: null,
+      demoUrl: null,
+      hasInteractiveDemo: false,
+      demoType: null,
+      status: "Generative AI Platform"
     }
   ],
 
